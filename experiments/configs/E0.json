@@ -1,0 +1,13 @@
+{
+  "id": "E0",
+  "description": "File-level chunking + semantic search (baseline)",
+  "hypothesis": "Whole-file chunks exceed the embedding model's 512-token window, so each file is represented by roughly its first 1.5-2k characters. Expect high file-level recall but poor entity-level recall and precision.",
+  "dataset": "datasets/evaluation/questions.json",
+  "repo_url": "https://github.com/fastapi/fastapi",
+  "include_paths": ["fastapi"],
+  "chunking": {"strategy": "file", "max_chars": 8000, "overlap_chars": 0},
+  "retrieval": {"method": "semantic", "top_k": 10},
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "ks": [1, 3, 5, 10],
+  "min_overlap_fraction": 0.5
+}

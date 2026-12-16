@@ -1,0 +1,289 @@
+{
+  "dataset_version": "v0.1-draft",
+  "status": "draft",
+  "repo": "fastapi/fastapi",
+  "repo_commit": "fa942656050bc6f5db4b0191f8edb54cabc8a7af",
+  "scope": [
+    "fastapi"
+  ],
+  "questions": [
+    {
+      "id": "B01",
+      "question": "Which class is the main entry point that users instantiate to create a FastAPI application?",
+      "category": "basic",
+      "difficulty": "easy",
+      "expected_files": [
+        "fastapi/applications.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/applications.py",
+          "name": "FastAPI",
+          "role": "primary"
+        }
+      ],
+      "key_points": [
+        "The class is FastAPI, defined in fastapi/applications.py",
+        "It subclasses Starlette (class FastAPI(Starlette))",
+        "Its docstring calls it the main entrypoint and shows `app = FastAPI()`"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "B02",
+      "question": "What class lets me split path operations across several files and then include them in the app?",
+      "category": "basic",
+      "difficulty": "easy",
+      "expected_files": [
+        "fastapi/routing.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter.include_router",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "The class is APIRouter, defined in fastapi/routing.py",
+        "It is used to group path operations, e.g. to structure an app into multiple files",
+        "A router is then included in the FastAPI app or in another APIRouter (include_router)"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "B03",
+      "question": "Where is the function that declares a dependency for a path operation parameter defined, and what does it return?",
+      "category": "basic",
+      "difficulty": "easy",
+      "expected_files": [
+        "fastapi/param_functions.py",
+        "fastapi/params.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/param_functions.py",
+          "name": "Depends",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/params.py",
+          "name": "Depends",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "Depends() is a function in fastapi/param_functions.py",
+        "It returns a params.Depends instance (a frozen dataclass in fastapi/params.py)",
+        "That object carries dependency, use_cache, scope and max_concurrency"
+      ],
+      "notes": "Two different entities are both named Depends; the function is primary because the question asks where the function is defined."
+    },
+    {
+      "id": "B04",
+      "question": "Which class implements the OAuth2 password flow with a bearer token, used as a dependency to read the token from a request?",
+      "category": "basic",
+      "difficulty": "easy",
+      "expected_files": [
+        "fastapi/security/oauth2.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/security/oauth2.py",
+          "name": "OAuth2PasswordBearer",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/security/oauth2.py",
+          "name": "OAuth2PasswordBearer.__call__",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "The class is OAuth2PasswordBearer in fastapi/security/oauth2.py",
+        "Its __call__ reads the Authorization header and checks that the scheme is 'bearer'",
+        "It returns the token string; if missing or invalid it raises a not-authenticated error when auto_error is True, otherwise returns None"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "B05",
+      "question": "How can my own code return an HTTP error response with a chosen status code?",
+      "category": "basic",
+      "difficulty": "easy",
+      "expected_files": [
+        "fastapi/exceptions.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/exceptions.py",
+          "name": "HTTPException",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/exceptions.py",
+          "name": "HTTPException.__init__",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "Raise HTTPException, defined in fastapi/exceptions.py (subclass of Starlette's HTTPException)",
+        "Its docstring says it is for client errors such as invalid authentication or invalid data, not server errors"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "B06",
+      "question": "How can a path operation schedule a function to run after the response has been sent to the client?",
+      "category": "basic",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/background.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/background.py",
+          "name": "BackgroundTasks",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/background.py",
+          "name": "BackgroundTasks.add_task",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/background.py",
+          "name": "BackgroundTasks.__call__",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "Use BackgroundTasks from fastapi/background.py (a subclass of Starlette's BackgroundTasks)",
+        "add_task(func, *args, **kwargs) registers a function to be called in the background after the response is sent",
+        "Its __call__ runs each registered task in order (await task())"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "B07",
+      "question": "Which class represents a file uploaded in a request, and what async methods does it provide?",
+      "category": "basic",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/datastructures.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/datastructures.py",
+          "name": "UploadFile",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/datastructures.py",
+          "name": "UploadFile.write",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/datastructures.py",
+          "name": "UploadFile.read",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/datastructures.py",
+          "name": "UploadFile.seek",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/datastructures.py",
+          "name": "UploadFile.close",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "The class is UploadFile in fastapi/datastructures.py (subclass of Starlette's UploadFile)",
+        "It is declared as a path operation function (or dependency) parameter",
+        "It exposes async write, read, seek and close methods, and a .file attribute for blocking/sync access"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "B08",
+      "question": "Which function assembles the OpenAPI schema dictionary for an application, and which method of the app calls it?",
+      "category": "basic",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/openapi/utils.py",
+        "fastapi/applications.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/openapi/utils.py",
+          "name": "get_openapi",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "name": "FastAPI.openapi",
+          "role": "primary"
+        }
+      ],
+      "key_points": [
+        "get_openapi in fastapi/openapi/utils.py builds the schema from title, version, openapi_version and routes",
+        "FastAPI.openapi in fastapi/applications.py generates the app's schema by calling get_openapi (and stores it in self.openapi_schema)",
+        "get_openapi returns jsonable_encoder(OpenAPI(**output), by_alias=True, exclude_none=True)"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "B09",
+      "question": "Which function converts Pydantic models, dataclasses, enums and other Python objects into JSON-compatible data?",
+      "category": "basic",
+      "difficulty": "easy",
+      "expected_files": [
+        "fastapi/encoders.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/encoders.py",
+          "name": "jsonable_encoder",
+          "role": "primary"
+        }
+      ],
+      "key_points": [
+        "jsonable_encoder in fastapi/encoders.py",
+        "Pydantic BaseModel instances are converted with model_dump(mode='json'); dataclasses with dataclasses.asdict",
+        "Enums become their value, paths become strings, and dicts/lists are encoded recursively",
+        "Options include include/exclude, by_alias, exclude_none and custom_encoder"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "B10",
+      "question": "Which function turns a raised HTTPException into the JSON error response by default?",
+      "category": "basic",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/exception_handlers.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/exception_handlers.py",
+          "name": "http_exception_handler",
+          "role": "primary"
+        }
+      ],
+      "key_points": [
+        "http_exception_handler in fastapi/exception_handlers.py",
+        "It returns JSONResponse({'detail': exc.detail}) with the exception's status code and headers",
+        "If the status code does not allow a body it returns an empty Response instead",
+        "It is registered as the default handler for HTTPException (exception_handlers.setdefault in FastAPI.__init__)"
+      ],
+      "notes": "The registration lives inside FastAPI.__init__ (lines 70-1057 at this commit), which is too large to be a useful expected entity, so it is mentioned in key_points but not listed as an entity."
+    }
+  ]
+}
