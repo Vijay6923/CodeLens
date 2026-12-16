@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Runtime data: cloned repos, embedding cache, local Qdrant storage (all reproducible)
+data/
+
+# Exploratory runs on a draft dataset (frozen-dataset results ARE tracked)
+experiments/results/draft/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
