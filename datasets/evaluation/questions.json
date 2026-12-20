@@ -1,6 +1,6 @@
 {
-  "dataset_version": "v0.1-draft",
-  "status": "draft",
+  "dataset_version": "v1.0",
+  "status": "frozen",
   "repo": "fastapi/fastapi",
   "repo_commit": "fa942656050bc6f5db4b0191f8edb54cabc8a7af",
   "scope": [
@@ -284,6 +284,1822 @@
         "It is registered as the default handler for HTTPException (exception_handlers.setdefault in FastAPI.__init__)"
       ],
       "notes": "The registration lives inside FastAPI.__init__ (lines 70-1057 at this commit), which is too large to be a useful expected entity, so it is mentioned in key_points but not listed as an entity."
+    },
+    {
+      "id": "B11",
+      "question": "Which function produces the HTML page that loads the interactive Swagger UI docs, and how does it point Swagger UI at the API's OpenAPI schema?",
+      "category": "basic",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/openapi/docs.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/openapi/docs.py",
+          "name": "get_swagger_ui_html",
+          "role": "primary"
+        }
+      ],
+      "key_points": [
+        "get_swagger_ui_html in fastapi/openapi/docs.py",
+        "It takes keyword-only options such as openapi_url, title, the Swagger JS/CSS/favicon URLs, oauth2_redirect_url, init_oauth and swagger_ui_parameters",
+        "It builds an HTML page that loads SwaggerUIBundle with `url` set to openapi_url, and returns it as an HTMLResponse"
+      ],
+      "notes": "Siblings in the same file (get_redoc_html, get_swagger_ui_oauth2_redirect_html) are plausible distractors."
+    },
+    {
+      "id": "B12",
+      "question": "How can a path operation stream Server-Sent Events, and which classes represent the streaming response and an individual event?",
+      "category": "basic",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/sse.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/sse.py",
+          "name": "EventSourceResponse",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/sse.py",
+          "name": "ServerSentEvent",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/sse.py",
+          "name": "format_sse_event",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "EventSourceResponse (fastapi/sse.py) is a StreamingResponse with media type text/event-stream, used as response_class on a path operation that yields",
+        "ServerSentEvent (fastapi/sse.py) is a Pydantic model for one event, with fields such as data, event, id, retry and comment",
+        "Yielded ServerSentEvent objects are encoded into the SSE wire format; plain objects are JSON-encoded and sent as the data: field",
+        "All data values, including plain strings, are JSON-serialized (data='hello' becomes data: \"hello\")"
+      ],
+      "notes": "ServerSentEvent's header range is large (fields with Doc annotations); format_sse_event builds the wire-format bytes."
+    },
+    {
+      "id": "B13",
+      "question": "Which exception can my code raise to close a WebSocket connection with a specific close code and an optional reason?",
+      "category": "basic",
+      "difficulty": "easy",
+      "expected_files": [
+        "fastapi/exceptions.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/exceptions.py",
+          "name": "WebSocketException",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/exceptions.py",
+          "name": "WebSocketException.__init__",
+          "role": "primary"
+        }
+      ],
+      "key_points": [
+        "WebSocketException in fastapi/exceptions.py (subclass of Starlette's WebSocketException)",
+        "__init__(code, reason=None): code is a closing code from RFC 6455 section 7.4.1, reason is optional UTF-8 text",
+        "Its docstring says it is for client errors such as invalid authentication or invalid data, not server errors"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "B14",
+      "question": "Which exception represents a request whose data failed validation, and what does it carry besides the list of errors?",
+      "category": "basic",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/exceptions.py",
+        "fastapi/exception_handlers.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/exceptions.py",
+          "name": "RequestValidationError",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/exceptions.py",
+          "name": "RequestValidationError.__init__",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/exception_handlers.py",
+          "name": "request_validation_exception_handler",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "RequestValidationError in fastapi/exceptions.py, a subclass of ValidationException",
+        "__init__(errors, *, body=None, endpoint_ctx=None) stores the request body on self.body (errors and endpoint context are kept by the base class)",
+        "The default handler request_validation_exception_handler (fastapi/exception_handlers.py) returns a 422 JSONResponse with {'detail': jsonable_encoder(exc.errors())}"
+      ],
+      "notes": "The class line alone (212) is one line, so it is only supporting evidence; __init__ shows what the exception carries."
+    },
+    {
+      "id": "B15",
+      "question": "Which security class reads an API key from a named request header, and what happens when the header is missing?",
+      "category": "basic",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/security/api_key.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/security/api_key.py",
+          "name": "APIKeyHeader",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/security/api_key.py",
+          "name": "APIKeyHeader.__call__",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/security/api_key.py",
+          "name": "APIKeyBase.check_api_key",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/security/api_key.py",
+          "name": "APIKeyBase.make_not_authenticated_error",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "APIKeyHeader in fastapi/security/api_key.py (subclass of APIKeyBase)",
+        "Its __call__ reads request.headers.get(self.model.name) and passes the value to check_api_key",
+        "If the key is missing and auto_error is True, check_api_key raises the error from make_not_authenticated_error (HTTP 401, detail 'Not authenticated')",
+        "If auto_error is False it returns None instead of raising"
+      ],
+      "notes": "APIKeyQuery and APIKeyCookie are siblings that read the key from elsewhere."
+    },
+    {
+      "id": "B16",
+      "question": "Which dependency class collects the username and password fields for an OAuth2 password-flow login endpoint?",
+      "category": "basic",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/security/oauth2.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/security/oauth2.py",
+          "name": "OAuth2PasswordRequestForm",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/security/oauth2.py",
+          "name": "OAuth2PasswordRequestForm.__init__",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "OAuth2PasswordRequestForm in fastapi/security/oauth2.py",
+        "The OAuth2 spec requires the password flow data to be form data (not JSON) with fields username and password",
+        "Its __init__ also accepts grant_type, scope, client_id and client_secret; the scope string is split into the list self.scopes",
+        "It is used as a dependency: form_data: Annotated[OAuth2PasswordRequestForm, Depends()]"
+      ],
+      "notes": "OAuth2PasswordRequestFormStrict is a deliberate near-duplicate: it differs only in requiring the grant_type field with the value 'password' (optional in the non-strict class)."
+    },
+    {
+      "id": "B17",
+      "question": "Which class implements HTTP Bearer authentication as a dependency, and what object does it return on success?",
+      "category": "basic",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/security/http.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/security/http.py",
+          "name": "HTTPBearer",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/security/http.py",
+          "name": "HTTPBearer.__call__",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/security/http.py",
+          "name": "HTTPAuthorizationCredentials",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "HTTPBearer in fastapi/security/http.py",
+        "Its __call__ reads the Authorization header, splits it into scheme and credentials, and requires the scheme to be 'bearer' (case-insensitive)",
+        "On success it returns HTTPAuthorizationCredentials(scheme=..., credentials=...)",
+        "If the header is missing or invalid it raises the not-authenticated error when auto_error is True, otherwise returns None"
+      ],
+      "notes": "Near-duplicate of B04's OAuth2PasswordBearer, which returns just the token string."
+    },
+    {
+      "id": "B18",
+      "question": "Which class represents a single HTTP path operation route in FastAPI, and how does it build the handler that processes requests?",
+      "category": "basic",
+      "difficulty": "hard",
+      "expected_files": [
+        "fastapi/routing.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRoute",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRoute.get_route_handler",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRoute.__init__",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_populate_api_route_state",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "APIRoute in fastapi/routing.py, a subclass of Starlette's routing.Route",
+        "get_route_handler returns the request handler by calling get_request_handler(...) with the route's dependant, body_field, status_code, response_class and response_field (plus response_model_* options)",
+        "APIRoute.__init__ passes the route configuration to _populate_api_route_state(...) and then sets self.app = wrap_app_with_body_limit(request_response(self.get_route_handler()), max_body_size)"
+      ],
+      "notes": "get_request_handler (routing.py 413-828, 416 lines) does the real work but is too large to be a useful entity; APIRoute's header range is only attribute annotations (no docstring)."
+    },
+    {
+      "id": "B19",
+      "question": "How is the default unique operation ID for a route generated?",
+      "category": "basic",
+      "difficulty": "easy",
+      "expected_files": [
+        "fastapi/utils.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/utils.py",
+          "name": "generate_unique_id",
+          "role": "primary"
+        }
+      ],
+      "key_points": [
+        "generate_unique_id in fastapi/utils.py",
+        "It starts from route.name + route.path_format and replaces every non-word character with an underscore (re.sub(r'\\W', '_', ...))",
+        "It then appends '_' plus the first HTTP method of the route in lowercase"
+      ],
+      "notes": "generate_operation_id_for_path in the same file is deprecated and unused internally; it is a distractor."
+    },
+    {
+      "id": "B20",
+      "question": "Which response class serializes its content with the orjson library, and is it still the recommended approach?",
+      "category": "basic",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/responses.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/responses.py",
+          "name": "ORJSONResponse",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/responses.py",
+          "name": "ORJSONResponse.render",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "ORJSONResponse in fastapi/responses.py, a subclass of JSONResponse",
+        "render calls orjson.dumps(content, option=orjson.OPT_NON_STR_KEYS | orjson.OPT_SERIALIZE_NUMPY)",
+        "It is deprecated: FastAPI serializes to JSON bytes via Pydantic when a return type or response model is set",
+        "orjson is not included with FastAPI and must be installed separately"
+      ],
+      "notes": "UJSONResponse is a sibling (ujson-based)."
+    },
+    {
+      "id": "I01",
+      "question": "How does FastAPI turn a path operation function's signature into a tree of dependencies, and what object stores that tree?",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/dependencies/utils.py",
+        "fastapi/dependencies/models.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "get_dependant",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/models.py",
+          "name": "Dependant",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "analyze_param",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "add_non_field_param_to_dependency",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "add_param_to_fields",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "get_dependant (fastapi/dependencies/utils.py) inspects the callable's signature and runs analyze_param on every parameter",
+        "A parameter declared with Depends becomes a sub-dependant, built by a recursive get_dependant call and appended to dependant.dependencies",
+        "Special parameters (Request, WebSocket, HTTPConnection, Response, BackgroundTasks, SecurityScopes) are recorded by parameter name via add_non_field_param_to_dependency",
+        "Other parameters become fields: add_param_to_fields puts them in path_params, query_params, header_params or cookie_params, and Body parameters go to body_params",
+        "The result is a Dependant (fastapi/dependencies/models.py), a dataclass holding those lists plus dependencies, call, name, use_cache, scope and OAuth scopes"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "I02",
+      "question": "How are a path operation's dependencies resolved and called when a request arrives, including caching, dependency overrides and dependencies that use yield?",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "expected_files": [
+        "fastapi/dependencies/utils.py",
+        "fastapi/dependencies/models.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "solve_dependencies",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "_solve_generator",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/models.py",
+          "name": "_get_cache_key",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "SolvedDependency",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "solve_dependencies (fastapi/dependencies/utils.py) loops over dependant.dependencies and solves each one recursively before calling it",
+        "If dependency_overrides_provider has an override for the dependency's callable, the override is used (a new dependant is built for it with get_dependant)",
+        "With use_cache, results are stored in dependency_cache under a key from _get_cache_key (the callable, the sorted OAuth scopes if it uses scopes, and its scope) and reused",
+        "Generator / async generator dependencies go through _solve_generator, which enters them as context managers on an AsyncExitStack so cleanup runs later",
+        "Async callables are awaited; sync callables run via run_in_threadpool",
+        "After the sub-dependencies it extracts path, query, header and cookie values (request_params_to_args) and the body (request_body_to_args)",
+        "It returns SolvedDependency(values, errors, background_tasks, response, dependency_cache)"
+      ],
+      "notes": "Retrieval of solve_dependencies failed in the earlier live 'ask' example for a similar question, so this is a known weak spot of the baseline."
+    },
+    {
+      "id": "I03",
+      "question": "Walk through how a request to a path operation becomes a response: where is the Request created, who runs the endpoint, and how is its return value validated and serialized?",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "expected_files": [
+        "fastapi/routing.py",
+        "fastapi/dependencies/utils.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/routing.py",
+          "name": "request_response",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "run_endpoint_function",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "serialize_response",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "solve_dependencies",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_build_response_args",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "request_response (fastapi/routing.py) wraps a handler as an ASGI app: it creates the Request, runs sync handlers in a threadpool, and uses AsyncExitStacks (scope['fastapi_inner_astack'] and ['fastapi_function_astack']) for dependency cleanup",
+        "Inside get_request_handler's inner app, solve_dependencies resolves parameters and dependencies; if it returns errors a RequestValidationError is raised",
+        "run_endpoint_function calls the endpoint: awaited if it is a coroutine function, otherwise run in a threadpool",
+        "serialize_response validates the return value against the response field (raising ResponseValidationError on errors) and serializes it, or falls back to jsonable_encoder when there is no response field",
+        "_build_response_args supplies the response's background tasks and status code"
+      ],
+      "notes": "get_request_handler's inner app (routing.py 445-826, 382 lines) orchestrates all of this but is far too large to be a useful entity; its steps are covered by the entities above."
+    },
+    {
+      "id": "I04",
+      "question": "Explain how OAuth2PasswordBearer relates to its parent classes, and what each level of the hierarchy contributes.",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/security/oauth2.py",
+        "fastapi/security/base.py",
+        "fastapi/openapi/models.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/security/oauth2.py",
+          "name": "OAuth2PasswordBearer",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/security/oauth2.py",
+          "name": "OAuth2",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/security/base.py",
+          "name": "SecurityBase",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/security/oauth2.py",
+          "name": "OAuth2.__init__",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/security/oauth2.py",
+          "name": "OAuth2.make_not_authenticated_error",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/security/oauth2.py",
+          "name": "OAuth2PasswordBearer.__init__",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/openapi/models.py",
+          "name": "OAuth2",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "OAuth2PasswordBearer subclasses OAuth2, which subclasses SecurityBase (fastapi/security/base.py)",
+        "SecurityBase only declares the attributes model (an OpenAPI SecurityBase model) and scheme_name",
+        "OAuth2.__init__ sets self.model = OAuth2Model(flows=..., description=...), self.scheme_name (defaulting to the class name) and self.auto_error",
+        "OAuth2PasswordBearer.__init__ builds OAuthFlowsModel(password={tokenUrl, refreshUrl, scopes}) and calls super().__init__(flows=..., ...)",
+        "OAuth2.make_not_authenticated_error returns an HTTPException with status 401, detail 'Not authenticated' and a WWW-Authenticate: Bearer header",
+        "OAuth2.__call__ returns the raw Authorization header; OAuth2PasswordBearer overrides __call__ to return just the bearer token"
+      ],
+      "notes": "Two different classes are named OAuth2: the security class in security/oauth2.py and the OpenAPI model in openapi/models.py (supporting)."
+    },
+    {
+      "id": "I05",
+      "question": "How are the parameter declaration classes in fastapi.params (Path, Query, Header, Cookie, Body, Form, File) related through inheritance?",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/params.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/params.py",
+          "name": "Param",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/params.py",
+          "name": "Body",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/params.py",
+          "name": "Form",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/params.py",
+          "name": "File",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/params.py",
+          "name": "Path",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/params.py",
+          "name": "Query",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/params.py",
+          "name": "Header",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/params.py",
+          "name": "Cookie",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "Param subclasses Pydantic's FieldInfo, and Path, Query, Header and Cookie each subclass Param",
+        "Body also subclasses FieldInfo directly (not Param)",
+        "Form subclasses Body, and File subclasses Form",
+        "All of these are in fastapi/params.py"
+      ],
+      "notes": "Each class header is only a few lines (class line plus a type-ignore comment), so the evidence is concentrated in the class statements."
+    },
+    {
+      "id": "I06",
+      "question": "Which FastAPI classes extend Starlette's application, router and route classes?",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/applications.py",
+        "fastapi/routing.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/applications.py",
+          "name": "FastAPI",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRoute",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIWebSocketRoute",
+          "role": "primary"
+        }
+      ],
+      "key_points": [
+        "FastAPI extends Starlette (fastapi/applications.py)",
+        "APIRouter extends Starlette's routing.Router (fastapi/routing.py)",
+        "APIRoute extends Starlette's routing.Route and APIWebSocketRoute extends routing.WebSocketRoute (fastapi/routing.py)"
+      ],
+      "notes": "Derived from an AST scan of base classes imported from starlette; classes such as HTTPException, UploadFile and BackgroundTasks also extend Starlette classes but are not app, router or route classes."
+    },
+    {
+      "id": "I07",
+      "question": "What happens when a router is included into the app or into another router: how are the prefix and other options carried over, and how are startup, shutdown and lifespan handling combined?",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "expected_files": [
+        "fastapi/routing.py",
+        "fastapi/applications.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter.include_router",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_RouterIncludeContext",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_IncludedRouter",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_RouterIncludeContext.for_include",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_merge_lifespan_context",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "name": "FastAPI.include_router",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "FastAPI.include_router (fastapi/applications.py) just delegates to self.router.include_router(...) with the same options",
+        "APIRouter.include_router first asserts the router is not itself or an already-included parent, and checks the prefix (must start with '/' and not end with '/'; if there is no prefix, no route path may be empty)",
+        "It builds a _RouterIncludeContext via for_include, capturing prefix, tags, dependencies, default_response_class, responses, callbacks, deprecated, include_in_schema, generate_unique_id_function, max_body_size and form_limits",
+        "It does not copy routes: it appends _IncludedRouter(original_router=router, include_context=...) to self.routes",
+        "The included router's on_startup and on_shutdown handlers are added to the parent, and lifespan contexts are merged with _merge_lifespan_context"
+      ],
+      "notes": "APIRouter.include_router spans 214 lines of mostly parameter docs; its real logic is in the last ~55 lines, but the entity range is the whole method."
+    },
+    {
+      "id": "I08",
+      "question": "How do OAuth2 scopes declared with Security() on a dependency reach a dependency that asks for SecurityScopes?",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "expected_files": [
+        "fastapi/param_functions.py",
+        "fastapi/params.py",
+        "fastapi/security/oauth2.py",
+        "fastapi/dependencies/utils.py",
+        "fastapi/dependencies/models.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/param_functions.py",
+          "name": "Security",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/params.py",
+          "name": "Security",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/security/oauth2.py",
+          "name": "SecurityScopes",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "get_dependant",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "add_non_field_param_to_dependency",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "solve_dependencies",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/models.py",
+          "name": "_get_oauth_scopes",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "Security(dependency, scopes=..., use_cache=...) in fastapi/param_functions.py returns params.Security(...)",
+        "params.Security is a frozen dataclass subclass of Depends that adds a scopes field (fastapi/params.py)",
+        "In get_dependant, when a sub-dependency is a params.Security with scopes, those scopes become the sub-dependant's own_oauth_scopes while the accumulated parent scopes are passed as parent_oauth_scopes",
+        "A parameter annotated SecurityScopes is recorded by add_non_field_param_to_dependency as security_scopes_param_name",
+        "solve_dependencies fills it with SecurityScopes(scopes=_get_oauth_scopes(dependant=dependant)), the parent scopes followed by own scopes without duplicates (fastapi/dependencies/models.py)",
+        "SecurityScopes (fastapi/security/oauth2.py) exposes scopes (a list) and scope_str (the scopes joined by spaces)"
+      ],
+      "notes": "Two entities named Security (function in param_functions.py, dataclass in params.py) are both primary."
+    },
+    {
+      "id": "I09",
+      "question": "Which modules in the fastapi package import jsonable_encoder?",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/exception_handlers.py",
+        "fastapi/openapi/docs.py",
+        "fastapi/openapi/utils.py",
+        "fastapi/routing.py"
+      ],
+      "expected_entities": [],
+      "key_points": [
+        "fastapi/exception_handlers.py imports it (from fastapi.encoders import jsonable_encoder)",
+        "fastapi/openapi/docs.py imports it",
+        "fastapi/openapi/utils.py imports it",
+        "fastapi/routing.py imports it"
+      ],
+      "notes": "Ground truth computed with an AST scan of `from ... import jsonable_encoder` statements across fastapi/ (static imports only). No expected entities: only file-level metrics apply, and retrieval must find import lines, which favours exact-identifier (keyword) matching."
+    },
+    {
+      "id": "I10",
+      "question": "How does a BackgroundTasks parameter in a path operation get injected, handed to the response, and later executed?",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "expected_files": [
+        "fastapi/dependencies/utils.py",
+        "fastapi/routing.py",
+        "fastapi/background.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "add_non_field_param_to_dependency",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_build_response_args",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/background.py",
+          "name": "BackgroundTasks.__call__",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "solve_dependencies",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/background.py",
+          "name": "BackgroundTasks",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "add_non_field_param_to_dependency records a parameter annotated with a BackgroundTasks type as dependant.background_tasks_param_name",
+        "solve_dependencies creates BackgroundTasks() if none exists yet, stores it under that parameter name, and returns it as SolvedDependency.background_tasks (shared across sub-dependencies)",
+        "_build_response_args puts solved_result.background_tasks into the response arguments as 'background'; if the endpoint itself returns a Response with no background, the handler assigns solved_result.background_tasks to it",
+        "BackgroundTasks.__call__ (fastapi/background.py) iterates self.tasks and awaits each task"
+      ],
+      "notes": "The assignment to raw_response.background happens inside get_request_handler's inner app (routing.py ~775), which is too large to be an entity."
+    },
+    {
+      "id": "I11",
+      "question": "How does the OpenAPI generator turn one route into a path item: where do its parameters, security requirements, operation metadata and the automatic 422 response come from?",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "expected_files": [
+        "fastapi/openapi/utils.py",
+        "fastapi/dependencies/models.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/openapi/utils.py",
+          "name": "get_openapi_path",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/openapi/utils.py",
+          "name": "_get_openapi_dependency_data",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/openapi/utils.py",
+          "name": "_get_openapi_security_definitions",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/openapi/utils.py",
+          "name": "_get_openapi_operation_parameters",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/openapi/utils.py",
+          "name": "get_openapi_operation_request_body",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/openapi/utils.py",
+          "name": "get_openapi_operation_metadata",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/models.py",
+          "name": "_is_security_scheme",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/models.py",
+          "name": "_get_security_scheme",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "get_openapi_path (fastapi/openapi/utils.py) builds the path item for a route, starting from _get_openapi_dependency_data(route.dependant)",
+        "_get_openapi_dependency_data walks the dependency tree (skipping dependants already visited, by cache key) and collects path, query, header and cookie fields plus the security dependencies together with their accumulated OAuth scopes",
+        "get_openapi_operation_metadata sets tags, summary, description, operationId (route.operation_id or route.unique_id, warning on duplicates) and deprecated",
+        "_get_openapi_security_definitions converts each security scheme's model with jsonable_encoder(by_alias=True, exclude_none=True) into a definition keyed by scheme_name, and builds the operation's security list merging scopes for the same scheme",
+        "A dependency counts as a security scheme if its (unwrapped) call is an instance of SecurityBase (_is_security_scheme / _get_security_scheme in fastapi/dependencies/models.py)",
+        "Parameters come from _get_openapi_operation_parameters and the request body from get_openapi_operation_request_body",
+        "A 422 'Validation Error' response referencing HTTPValidationError is added only if the route has parameters or a body and no 422, 4XX or default response is already declared"
+      ],
+      "notes": "get_openapi_path is 230 lines; the supporting helpers are small functions it calls."
+    },
+    {
+      "id": "I12",
+      "question": "How are values for path, query, header and cookie parameters pulled from the request and validated, and how do missing values and errors get reported?",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "request_params_to_args",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "_get_multidict_value",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "_validate_value_with_model_field",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "_request_param_model_to_args",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "_get_param_aliases",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "request_params_to_args (fastapi/dependencies/utils.py) loops over the declared fields and returns (values, errors); fields that fail validation contribute errors, the others are stored in values by field name",
+        "Parameters declared as a Pydantic model are delegated to _request_param_model_to_args",
+        "For each plain field it picks the alias present in the received params, then _get_multidict_value reads the value: getlist for sequence-typed fields on multidicts or headers, otherwise a single get",
+        "A value that is missing (or empty form input, or an empty sequence) becomes Undefined so defaults are applied during validation, not extraction",
+        "_validate_value_with_model_field: Undefined plus a required field gives a 'missing' error with loc (location such as 'query', alias); Undefined plus an optional field gets a deep copy of the default; any present value is validated with field.validate"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "I13",
+      "question": "How is the request body turned into the values of the body parameters, for both JSON bodies and form or file uploads?",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "request_body_to_args",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "_extract_form_body",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "_should_embed_body_fields",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "ensure_multipart_is_installed",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "request_body_to_args (fastapi/dependencies/utils.py) returns (values, errors) for the declared body fields",
+        "If there is a single body field that is not embedded, the whole received body is validated as that one field with error location ('body',)",
+        "Otherwise each field is looked up by its alias in the received body (a dict for JSON, or the extracted form values for FormData) and validated, with error location ('body', alias); a body that is not a mapping gives a missing-field error",
+        "For FormData, _extract_form_body reads UploadFile values into bytes when a File field is annotated as bytes (or a sequence of bytes)",
+        "ensure_multipart_is_installed raises a RuntimeError with an installation message if python-multipart is missing or the wrong 'multipart' package is installed"
+      ],
+      "notes": "How the raw body is read and JSON-decoded (including content-type checks) happens inside get_request_handler's inner app, which is too large to be an entity."
+    },
+    {
+      "id": "I14",
+      "question": "How does FastAPI enforce a maximum request body size, and how do app-level, router-level and route-level settings combine?",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "expected_files": [
+        "fastapi/_body_limit.py",
+        "fastapi/applications.py",
+        "fastapi/routing.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/_body_limit.py",
+          "name": "wrap_app_with_body_limit",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/_body_limit.py",
+          "name": "AppBodyLimitMiddleware.__call__",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/_body_limit.py",
+          "name": "get_body_size_limit",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/_body_limit.py",
+          "name": "validate_max_body_size",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/_body_limit.py",
+          "name": "get_body_limit_error",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "name": "FastAPI.build_middleware_stack",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter.add_api_route",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRoute.__init__",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "validate_max_body_size accepts None or a non-negative integer (bools and negatives raise ValueError)",
+        "get_body_size_limit(*limits) returns the first limit that is not None, so the more specific setting wins (APIRouter.add_api_route calls get_body_size_limit(max_body_size, self.max_body_size))",
+        "wrap_app_with_body_limit wraps an ASGI app in Starlette's RequestBodyLimitMiddleware (with an inner _BodyLimitExceptionMiddleware), or returns the app unchanged when the limit is None; APIRoute.__init__ uses it on the route's app",
+        "FastAPI.build_middleware_stack adds AppBodyLimitMiddleware(max_body_size=self.max_body_size) near the outside of the stack",
+        "AppBodyLimitMiddleware.__call__ just calls the app when the scope already carries the max-body-size key (a mounted app sharing the parent's counter); otherwise, if a body-limit error occurs before the response has started, it renders it with http_exception_handler",
+        "get_body_limit_error unwraps ExceptionGroups and returns the error only if all of them belong to the body limiter"
+      ],
+      "notes": "Recent feature in this FastAPI version; unlikely to be well covered by a model's prior knowledge, so answers should come from retrieved code."
+    },
+    {
+      "id": "I15",
+      "question": "How is a WebSocket endpoint registered and run: where are its dependencies resolved, and what happens if validation of its parameters fails?",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/routing.py",
+        "fastapi/applications.py",
+        "fastapi/exception_handlers.py",
+        "fastapi/exceptions.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/routing.py",
+          "name": "get_websocket_app",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIWebSocketRoute",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIWebSocketRoute.__init__",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/exception_handlers.py",
+          "name": "websocket_request_validation_exception_handler",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter.add_api_websocket_route",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter.websocket",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "name": "FastAPI.websocket",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/exceptions.py",
+          "name": "WebSocketRequestValidationError",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "The websocket decorators (FastAPI.websocket, APIRouter.websocket) call add_api_websocket_route; FastAPI's version delegates to its router",
+        "APIRouter.add_api_websocket_route creates APIWebSocketRoute(self.prefix + path, endpoint, name, dependencies=<router dependencies plus given ones>, dependency_overrides_provider=...) and appends it to self.routes",
+        "APIWebSocketRoute.__init__ compiles the path, builds a Dependant with _build_dependant_with_parameterless_dependencies, and sets self.app = websocket_session(get_websocket_app(...))",
+        "get_websocket_app's inner app resolves dependencies with solve_dependencies(request=websocket, ...); if there are errors it raises WebSocketRequestValidationError, otherwise it awaits the endpoint with the solved values",
+        "The default websocket_request_validation_exception_handler (fastapi/exception_handlers.py) closes the WebSocket with code WS_1008_POLICY_VIOLATION and the errors (via jsonable_encoder) as the reason"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "I16",
+      "question": "How is the application's middleware stack assembled, where do exception handlers and the AsyncExitStack middleware sit in it, and how do the middleware and exception_handler decorators plug in?",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/applications.py",
+        "fastapi/middleware/asyncexitstack.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/applications.py",
+          "name": "FastAPI.build_middleware_stack",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/middleware/asyncexitstack.py",
+          "name": "AsyncExitStackMiddleware",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/middleware/asyncexitstack.py",
+          "name": "AsyncExitStackMiddleware.__call__",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "name": "FastAPI.middleware",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "name": "FastAPI.exception_handler",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "FastAPI.build_middleware_stack (fastapi/applications.py) separates exception handlers: those for 500 or Exception go to ServerErrorMiddleware as its handler; the rest go to ExceptionMiddleware",
+        "From outermost to innermost the stack is ServerErrorMiddleware, ExceptionTelemetryMiddleware, AppBodyLimitMiddleware, the user middleware, ExceptionMiddleware, AsyncExitStackMiddleware, and finally the router",
+        "The stack is built by wrapping self.router with each middleware in reverse order",
+        "AsyncExitStackMiddleware.__call__ opens an AsyncExitStack, stores it in scope['fastapi_middleware_astack'] (the default context_name) and calls the app; it sits inside user middleware so contextvars are preserved",
+        "The @app.middleware decorator registers the function with add_middleware(BaseHTTPMiddleware, dispatch=func); @app.exception_handler registers it with add_exception_handler"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "I17",
+      "question": "How does a route decide its response model and response field: when is the return annotation used, and how is the field that later validates and serializes the output created?",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "expected_files": [
+        "fastapi/routing.py",
+        "fastapi/dependencies/utils.py",
+        "fastapi/utils.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/routing.py",
+          "name": "_populate_api_route_state",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "get_typed_return_annotation",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/utils.py",
+          "name": "create_model_field",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "serialize_response",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "In _populate_api_route_state (fastapi/routing.py), if response_model was not given (it is the default placeholder), the endpoint's return annotation is read with get_typed_return_annotation",
+        "get_typed_return_annotation returns None when there is no return annotation, and resolves the annotation using the function's globals",
+        "If the return annotation is a Response subclass the response model becomes None; for generator endpoints with a stream item type the response model is None and the item type is recorded as stream_item_type; otherwise the return annotation becomes the response model",
+        "If a response model exists, the status code must allow a body (an assertion), and route.response_field = create_model_field(name='Response_' + unique_id, type_=response_model, mode='serialization')",
+        "create_model_field (fastapi/utils.py) raises PydanticV1NotSupportedError for pydantic.v1 types and turns schema-generation failures into FastAPIError",
+        "At request time serialize_response validates and serializes the endpoint's return value with this field"
+      ],
+      "notes": "_populate_api_route_state is 166 lines and also configures other route attributes."
+    },
+    {
+      "id": "I18",
+      "question": "How can form-parsing limits (number of fields, number of files, size of a text field) be set, and how are limits from the app, routers, includes and routes combined at request time?",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/_form_limits.py",
+        "fastapi/routing.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/_form_limits.py",
+          "name": "_FormLimits",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/_form_limits.py",
+          "name": "_validate_form_limits",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_resolve_form_limits",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_apply_router_form_limits",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRoute.__init__",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_RouterIncludeContext.for_include",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "_FormLimits (fastapi/_form_limits.py) is a strict TypedDict with optional max_fields (non-file fields), max_files (files in a multipart form) and max_part_size (bytes of a non-file field), all non-negative integers",
+        "_validate_form_limits validates a limits mapping with a Pydantic TypeAdapter (unknown keys rejected) and returns {} for None",
+        "Limits can be given on the app (FastAPI form_limits), on an APIRouter, on include_router and on a route (APIRoute.__init__ stores self.form_limits = _validate_form_limits(form_limits)); when a router is included, _RouterIncludeContext.for_include merges {**limits passed to include_router, **included_router.form_limits}, so the included router's own limits take precedence over the ones given at include time",
+        "_apply_router_form_limits stores merged limits in the request scope, and _resolve_form_limits returns {**inherited, **overrides}, so more specific settings win",
+        "At request time the route handler resolves the limits and passes them to request.form(**limits)"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "A01",
+      "question": "Trace an incoming HTTP request from the app's ASGI entry point until the endpoint function is called: which methods run, in what order, and where is the route selected?",
+      "category": "advanced",
+      "difficulty": "hard",
+      "expected_files": [
+        "fastapi/applications.py",
+        "fastapi/routing.py",
+        "fastapi/dependencies/utils.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/applications.py",
+          "name": "FastAPI.__call__",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "name": "FastAPI.build_middleware_stack",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter.app",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRoute.handle",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "request_response",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRoute.matches",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRoute.get_route_handler",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "run_endpoint_function",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "solve_dependencies",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "FastAPI.__call__ (fastapi/applications.py) sets scope['root_path'] if configured, sends lifespan scopes through the telemetry lifespan wrapper, and otherwise delegates to Starlette's __call__ (via native telemetry when it is enabled)",
+        "The app that runs is the middleware stack from build_middleware_stack: ServerErrorMiddleware, ExceptionTelemetryMiddleware, AppBodyLimitMiddleware, user middleware, ExceptionMiddleware, AsyncExitStackMiddleware, then self.router",
+        "APIRouter.app asserts the scope type, applies form limits, then loops over self.routes calling route.matches(scope): the first Match.FULL is selected (scope updated, route reported to telemetry) and its handle is awaited; a Match.PARTIAL is kept as a fallback",
+        "If nothing matches, it tries slash redirection (when redirect_slashes is on), then low-priority routes, and finally self.default (the not-found handler)",
+        "A selected APIRoute runs the app it built in __init__: request_response(self.get_route_handler()) (wrapped for body limits), which creates the Request and the dependency exit stacks",
+        "The handler returned by get_route_handler resolves dependencies with solve_dependencies and calls the endpoint through run_endpoint_function"
+      ],
+      "notes": "Starlette's own __call__, Router.__call__ and Route.handle are outside this repository; the questions' evidence is the FastAPI side of the chain. get_request_handler's inner app is too large to be an entity."
+    },
+    {
+      "id": "A02",
+      "question": "What happens, step by step, when the decorator `@app.get('/items')` is applied to a function, until a route object exists in the router?",
+      "category": "advanced",
+      "difficulty": "hard",
+      "expected_files": [
+        "fastapi/applications.py",
+        "fastapi/routing.py",
+        "fastapi/dependencies/utils.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/applications.py",
+          "name": "FastAPI.get",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter.get",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter.api_route",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter.add_api_route",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRoute.__init__",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_populate_api_route_state",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_build_dependant_with_parameterless_dependencies",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "get_dependant",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter._mark_routes_changed",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "FastAPI.get (fastapi/applications.py) returns self.router.get(...) with the same options",
+        "APIRouter.get returns self.api_route(path=..., methods=['GET'], ...)",
+        "APIRouter.api_route returns a decorator that calls self.add_api_route(path, func, ...) and returns func unchanged",
+        "APIRouter.add_api_route merges router-level and route-level settings (responses, response class, tags, dependencies, callbacks, generate_unique_id function), prefixes the path with self.prefix, builds the route with route_class(...) passing dependency_overrides_provider and the body size limit, appends it to self.routes and calls _mark_routes_changed()",
+        "APIRoute.__init__ hands its configuration to _populate_api_route_state, which computes route.unique_id, builds route.dependant via _build_dependant_with_parameterless_dependencies (get_dependant(path, call=endpoint, scope='function') plus the parameterless dependencies), then the body field and the response field",
+        "APIRoute.__init__ finally sets self.app = wrap_app_with_body_limit(request_response(self.get_route_handler()), max_body_size)"
+      ],
+      "notes": "FastAPI.get and APIRouter.get are ~400 lines each (almost all parameter docs); their logic is the single return statement at the end. FastAPI.get and APIRouter.get are supporting: only their final return statement is evidence, so the ~400-line docs region should not count as a primary hit."
+    },
+    {
+      "id": "A03",
+      "question": "What happens internally from the moment a request has an invalid query parameter or a malformed JSON body until the client receives a 422 response?",
+      "category": "advanced",
+      "difficulty": "hard",
+      "expected_files": [
+        "fastapi/dependencies/utils.py",
+        "fastapi/routing.py",
+        "fastapi/exceptions.py",
+        "fastapi/exception_handlers.py",
+        "fastapi/applications.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "solve_dependencies",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/exceptions.py",
+          "name": "RequestValidationError.__init__",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/exception_handlers.py",
+          "name": "request_validation_exception_handler",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "request_params_to_args",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "request_body_to_args",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/applications.py",
+          "name": "FastAPI.build_middleware_stack",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "request_params_to_args and request_body_to_args return (values, errors) instead of raising; solve_dependencies collects those errors and returns them in SolvedDependency.errors",
+        "In get_request_handler's inner app (fastapi/routing.py), a json.JSONDecodeError while reading the body becomes a RequestValidationError with a 'json_invalid' error located at ('body', position); and if solve_dependencies returned errors, RequestValidationError(errors, body=..., endpoint_ctx=...) is raised",
+        "FastAPI.__init__ registers request_validation_exception_handler for RequestValidationError by default (exception_handlers.setdefault), and build_middleware_stack passes the registered handlers (except those for 500/Exception) to ExceptionMiddleware",
+        "request_validation_exception_handler (fastapi/exception_handlers.py) returns JSONResponse(status_code=422, content={'detail': jsonable_encoder(exc.errors())})"
+      ],
+      "notes": "The raise statements are inside get_request_handler's inner app (routing.py, 382 lines) and the default-handler registration is inside FastAPI.__init__ (988 lines); neither is a useful entity, so they appear in key points only."
+    },
+    {
+      "id": "A04",
+      "question": "How does `app.dependency_overrides` take effect at request time: how does the override mapping reach the code that resolves dependencies, and what is done with an overriding callable?",
+      "category": "advanced",
+      "difficulty": "hard",
+      "expected_files": [
+        "fastapi/dependencies/utils.py",
+        "fastapi/routing.py",
+        "fastapi/dependencies/models.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "solve_dependencies",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRoute.get_route_handler",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter.add_api_route",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "get_dependant",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/models.py",
+          "name": "_get_oauth_scopes",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "FastAPI stores the mapping in its dependency_overrides attribute and creates its router with dependency_overrides_provider=self (both inside FastAPI.__init__)",
+        "APIRouter.add_api_route passes dependency_overrides_provider=self.dependency_overrides_provider to every route it creates",
+        "APIRoute.get_route_handler passes route.dependency_overrides_provider to get_request_handler, which passes it on to solve_dependencies",
+        "In solve_dependencies, if the provider has overrides, each sub-dependency's callable is replaced by overrides.get(original_call, original_call)",
+        "For a replaced callable a new dependant is built with get_dependant(path, call=override, name=..., parent_oauth_scopes=_get_oauth_scopes(...), scope=..., concurrency=...), so the override's own parameters and sub-dependencies are analyzed and solved",
+        "Because solve_dependencies recurses with the same provider, overrides apply at every level of the dependency tree"
+      ],
+      "notes": "FastAPI.__init__ (routing the provider into the router) is too large to be an entity."
+    },
+    {
+      "id": "A05",
+      "question": "Trace how a `Depends(common_parameters)` marker in a function signature becomes an actual call of `common_parameters` at request time, naming the data structures it passes through.",
+      "category": "advanced",
+      "difficulty": "hard",
+      "expected_files": [
+        "fastapi/param_functions.py",
+        "fastapi/params.py",
+        "fastapi/dependencies/utils.py",
+        "fastapi/dependencies/models.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/param_functions.py",
+          "name": "Depends",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/params.py",
+          "name": "Depends",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "analyze_param",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "get_dependant",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/models.py",
+          "name": "Dependant",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "solve_dependencies",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "_resolve_depends",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "SolvedDependency",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "Depends(...) in fastapi/param_functions.py returns params.Depends(dependency, use_cache, scope, max_concurrency), a frozen dataclass marker (fastapi/params.py)",
+        "analyze_param finds the marker either in Annotated metadata or as the parameter's default value (it is an error to give both)",
+        "If the marker has no callable, _resolve_depends fills it in from the type annotation with dataclasses.replace",
+        "get_dependant turns the marker into a sub-Dependant (call=marker.dependency, plus use_cache, scope and concurrency) and appends it to the parent's Dependant.dependencies, recursively (Dependant is in fastapi/dependencies/models.py)",
+        "At request time solve_dependencies solves the sub-dependencies first, then calls the dependency callable with its solved parameter values (awaited if async, in a threadpool if sync, via an exit stack if it yields), caching results when use_cache is true",
+        "The results are collected in SolvedDependency.values under the parameter names and later passed to the endpoint as keyword arguments"
+      ],
+      "notes": "param_functions.Depends is supporting: its ~130 lines are mostly docs, the evidence is the final return params.Depends(...)."
+    },
+    {
+      "id": "A06",
+      "question": "If the behavior or signature of get_dependant changed, which functions call it directly, and which code builds dependants through it indirectly?",
+      "category": "advanced",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/dependencies/utils.py",
+        "fastapi/routing.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "get_dependant",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "get_parameterless_sub_dependant",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "solve_dependencies",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_build_dependant_with_parameterless_dependencies",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_populate_api_route_state",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIWebSocketRoute.__init__",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_FrontendRouteGroup.__init__",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_EffectiveRouteContext.from_frontend_route_group",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter._iter_dependency_roots",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "Direct callers (besides get_dependant calling itself recursively for sub-dependencies): get_parameterless_sub_dependant, solve_dependencies (when it rebuilds a dependant for an override), and _build_dependant_with_parameterless_dependencies in fastapi/routing.py",
+        "_build_dependant_with_parameterless_dependencies is used by _populate_api_route_state (HTTP routes), APIWebSocketRoute.__init__, _FrontendRouteGroup.__init__ and _EffectiveRouteContext.from_frontend_route_group",
+        "get_parameterless_sub_dependant is used by _build_dependant_with_parameterless_dependencies and by APIRouter._iter_dependency_roots"
+      ],
+      "notes": "Ground truth derived from an AST scan of name references across fastapi/ (static, name-based: dynamic calls would not appear)."
+    },
+    {
+      "id": "A07",
+      "question": "Which functions call solve_dependencies, and what is different about each call site?",
+      "category": "advanced",
+      "difficulty": "hard",
+      "expected_files": [
+        "fastapi/dependencies/utils.py",
+        "fastapi/routing.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/routing.py",
+          "name": "get_request_handler.app",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "get_websocket_app.app",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter._lifespan_dependencies",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_FrontendRouteGroup._solve_dependencies",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "solve_dependencies",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "Besides recursive calls inside solve_dependencies itself, there are four callers, all in fastapi/routing.py",
+        "get_request_handler's inner app calls it for HTTP requests with the real Request, the body and the background tasks",
+        "get_websocket_app's inner app calls it with the WebSocket and then raises WebSocketRequestValidationError if there are errors",
+        "APIRouter._lifespan_dependencies calls it with request=None, a Dependant built from the router's dependency roots and a shared cache, to initialize lifespan-scoped dependencies",
+        "_FrontendRouteGroup._solve_dependencies wraps the call in the two AsyncExitStacks (fastapi_inner_astack and fastapi_function_astack) and raises RequestValidationError if there are errors"
+      ],
+      "notes": "Ground truth from an AST scan of name references; get_request_handler.app is 382 lines but it is the actual answer here, so it is listed as primary."
+    },
+    {
+      "id": "A08",
+      "question": "Which code reads or sets a dependency's use_cache option, so that changing its meaning would affect it?",
+      "category": "advanced",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/params.py",
+        "fastapi/param_functions.py",
+        "fastapi/dependencies/utils.py",
+        "fastapi/dependencies/models.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/params.py",
+          "name": "Depends",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/params.py",
+          "name": "Depends.__post_init__",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/models.py",
+          "name": "Dependant",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "get_dependant",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "get_parameterless_sub_dependant",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "solve_dependencies",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/param_functions.py",
+          "name": "Depends",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/param_functions.py",
+          "name": "Security",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "params.Depends declares use_cache (default True) and its __post_init__ rejects scope='lifespan' combined with use_cache=False",
+        "param_functions.Depends and param_functions.Security pass use_cache=use_cache into params.Depends / params.Security",
+        "get_dependant and get_parameterless_sub_dependant copy the marker's use_cache into the sub-Dependant, whose use_cache field is declared in fastapi/dependencies/models.py",
+        "solve_dependencies checks sub_dependant.use_cache to decide whether a previously solved value from dependency_cache may be reused"
+      ],
+      "notes": "Ground truth from an AST scan of `.use_cache` attribute reads and `use_cache=` keyword arguments across fastapi/."
+    },
+    {
+      "id": "A09",
+      "question": "Which components are involved in choosing a route's operation ID and would be affected if the default generate_unique_id function changed?",
+      "category": "advanced",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/utils.py",
+        "fastapi/routing.py",
+        "fastapi/openapi/utils.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/utils.py",
+          "name": "generate_unique_id",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_populate_api_route_state",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/openapi/utils.py",
+          "name": "get_openapi_operation_metadata",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter.add_api_route",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "APIRouter.__init__",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "name": "_RouterIncludeContext.for_include",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/utils.py",
+          "name": "get_value_or_default",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "generate_unique_id (fastapi/utils.py) builds the id from route.name + route.path_format with non-word characters replaced by '_' plus the lowercase first HTTP method",
+        "It is the default for generate_unique_id_function in APIRouter.__init__, in _RouterIncludeContext.for_include and in _populate_api_route_state (and in FastAPI.__init__ and the route decorators)",
+        "APIRouter.add_api_route picks the effective function with get_value_or_default(route's function, router's function)",
+        "_populate_api_route_state sets route.unique_id = route.operation_id or current_generate_unique_id(route), and uses unique_id in the names of the body field and of the response fields ('Response_' + unique_id, 'StreamItem_' + unique_id)",
+        "get_openapi_operation_metadata uses route.operation_id or route.unique_id as the OpenAPI operationId (warning on duplicates)"
+      ],
+      "notes": "FastAPI.__init__ and the 12+11 HTTP-method decorators in applications.py and routing.py also reference generate_unique_id as a default value, but are too large or too numerous to be entities."
+    },
+    {
+      "id": "A10",
+      "question": "Compare how HTTPBearer and OAuth2PasswordBearer extract and validate the bearer token from the Authorization header: what do they check, what do they return, and how do their errors differ?",
+      "category": "advanced",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/security/http.py",
+        "fastapi/security/oauth2.py",
+        "fastapi/security/utils.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/security/http.py",
+          "name": "HTTPBearer.__call__",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/security/oauth2.py",
+          "name": "OAuth2PasswordBearer.__call__",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/security/utils.py",
+          "name": "get_authorization_scheme_param",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/security/http.py",
+          "name": "HTTPBase.make_not_authenticated_error",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/security/oauth2.py",
+          "name": "OAuth2.make_not_authenticated_error",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/security/http.py",
+          "name": "HTTPAuthorizationCredentials",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "Both read the Authorization header and split it with get_authorization_scheme_param (fastapi/security/utils.py), which partitions on the first space and returns ('', '') when the header is missing",
+        "HTTPBearer.__call__ requires the header, a non-empty scheme and non-empty credentials, then requires scheme.lower() == 'bearer', and returns HTTPAuthorizationCredentials(scheme, credentials)",
+        "OAuth2PasswordBearer.__call__ requires the header and scheme.lower() == 'bearer' and returns only the token string; unlike HTTPBearer it does not require the token to be non-empty (a header value 'Bearer ' gives an empty string)",
+        "When auto_error is True both raise a 401 'Not authenticated' HTTPException, otherwise they return None; HTTPBearer's error comes from HTTPBase.make_not_authenticated_error (WWW-Authenticate built from the scheme title, i.e. 'Bearer'), OAuth2PasswordBearer's from OAuth2.make_not_authenticated_error (a fixed 'WWW-Authenticate: Bearer' header)"
+      ],
+      "notes": "The empty-token difference is derived by static reading of the two __call__ implementations, not by running them."
+    },
+    {
+      "id": "A11",
+      "question": "Compare request_params_to_args and request_body_to_args: what do they share and how do their inputs, validation and error locations differ?",
+      "category": "advanced",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/dependencies/utils.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "request_params_to_args",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "request_body_to_args",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "_validate_value_with_model_field",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "_get_multidict_value",
+          "role": "supporting"
+        },
+        {
+          "file": "fastapi/dependencies/utils.py",
+          "name": "_extract_form_body",
+          "role": "supporting"
+        }
+      ],
+      "key_points": [
+        "Both return (values, errors) tuples instead of raising, and both validate each value through _validate_value_with_model_field",
+        "request_params_to_args is synchronous and takes path, query, header or cookie fields with the matching request mapping, reading values with _get_multidict_value; error locations are (parameter location, alias)",
+        "request_body_to_args is async and takes the body fields plus the received body (parsed JSON or FormData) and embed_body_fields; form values go through _extract_form_body",
+        "For the body, a single non-embedded field is validated against the whole body with location ('body',); otherwise each field is looked up by alias with location ('body', alias), and a body that is not a mapping gives a missing-field error",
+        "Only the parameter function supports parameters declared as Pydantic models (via _request_param_model_to_args); the body function also handles form models"
+      ],
+      "notes": "Both functions are in fastapi/dependencies/utils.py."
+    },
+    {
+      "id": "A12",
+      "question": "How are FastAPI's HTTPException and Starlette's HTTPException related, and which one is the default HTTP error handler registered for and annotated with?",
+      "category": "advanced",
+      "difficulty": "medium",
+      "expected_files": [
+        "fastapi/exceptions.py",
+        "fastapi/exception_handlers.py",
+        "fastapi/applications.py"
+      ],
+      "expected_entities": [
+        {
+          "file": "fastapi/exceptions.py",
+          "name": "HTTPException",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/exceptions.py",
+          "name": "HTTPException.__init__",
+          "role": "primary"
+        },
+        {
+          "file": "fastapi/exception_handlers.py",
+          "name": "http_exception_handler",
+          "role": "primary"
+        }
+      ],
+      "key_points": [
+        "fastapi.exceptions.HTTPException subclasses starlette.exceptions.HTTPException; its __init__ takes status_code, detail and headers and forwards them to super().__init__",
+        "fastapi/applications.py imports HTTPException from starlette.exceptions (not from fastapi.exceptions) and FastAPI.__init__ registers exception_handlers.setdefault(HTTPException, http_exception_handler), i.e. for Starlette's class",
+        "http_exception_handler is annotated with Starlette's HTTPException and uses exc.status_code, exc.detail and getattr(exc, 'headers', None)",
+        "Since FastAPI's class is a subclass, the same default handler covers it (inference: the handler lookup by class hierarchy happens in Starlette, outside this repository)"
+      ],
+      "notes": "applications.py is listed as an expected file for the import and registration, which sit at module level and inside FastAPI.__init__ (too large to be an entity)."
     }
   ]
 }
