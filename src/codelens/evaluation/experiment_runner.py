@@ -10,9 +10,10 @@ import importlib.metadata
 import logging
 import platform
 import time
+from collections import defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 
 import numpy as np
 from pydantic import BaseModel, model_validator
@@ -48,7 +49,8 @@ from codelens.ingestion import (
     clone_repository,
     collect_source_files,
 )
-from codelens.retrieval import SemanticRetriever
+from codelens.retrieval import RetrievalConfig, build_retriever
+from codelens.retrieval.reranker import CrossEncoderReranker, Reranker
 from codelens.vectorstore import QdrantStore, collection_name_for
 
 logger = logging.getLogger(__name__)
@@ -58,11 +60,6 @@ class ChunkingConfig(BaseModel):
     strategy: Strategy
     max_chars: int
     overlap_chars: int = 0
-
-
-class RetrievalConfig(BaseModel):
-    method: Literal["semantic"] = "semantic"
-    top_k: int = 10
 
 
 class ExperimentConfig(BaseModel):
@@ -108,6 +105,9 @@ class ExperimentResult(BaseModel):
     chunk_stats: ChunkStats
     index_seconds: float
     latency_ms: dict[str, float]
+    stage_latency_ms: dict[
+        str, dict[str, float]
+    ] = {}  # per pipeline stage (dense, bm25, rerank, ...)
     n_questions: int
     metrics: Metrics
     by_category: dict[str, Metrics]
@@ -148,11 +148,12 @@ def run_experiment(
     *,
     repo: RepoInfo | None = None,
     embedder: Embedder | None = None,
+    reranker: Reranker | None = None,
 ) -> tuple[ExperimentResult, Path]:
     """Index, evaluate, write the result JSON, and (for frozen datasets) append to the registry.
 
-    ``repo`` and ``embedder`` can be injected (tests); by default the repo is cloned/reused and
-    the configured BGE model is loaded.
+    ``repo``, ``embedder`` and ``reranker`` can be injected (tests); by default the repo is
+    cloned/reused and the configured models are loaded (only those the retrieval pipeline needs).
     """
     dataset, dataset_sha = load_dataset(Path(config.dataset))
     if sorted(config.include_paths) != sorted(dataset.scope):
@@ -185,8 +186,9 @@ def run_experiment(
     stats = compute_chunk_stats(chunks, config.chunking.max_chars)
     logger.info("%s: %d files -> %d chunks", config.id, len(files), stats.count)
 
+    spec = config.retrieval
     cache: EmbeddingCache | None = None
-    if embedder is None:
+    if embedder is None and spec.needs_embedder:
         cache = EmbeddingCache(settings.embedding_cache_path)
         embedder = CachedEmbedder(
             SentenceTransformerEmbedder(
@@ -196,32 +198,45 @@ def run_experiment(
             ),
             cache,
         )
+    if spec.rerank and reranker is None:
+        reranker = CrossEncoderReranker(spec.rerank.model, device=settings.embedding_device)
 
-    collection = collection_name_for(repo.name, f"exp-{config.id.lower()}")
-    store = QdrantStore.local(settings.qdrant_path, collection)
+    store: QdrantStore | None = None
+    index_seconds = 0.0
     try:
-        index_stats = index_chunks(
-            chunks,
-            embedder,
-            store,
-            metadata={
-                "repo": repo.name,
-                "commit": repo.commit,
-                "experiment": config.id,
-                "chunking": config.chunking.model_dump(),
-                "embedding_text": config.embedding_text,
-            },
-            embed_text=lambda chunk: embedding_text(chunk, config.embedding_text),
+        if spec.needs_dense_index:
+            if embedder is None:
+                raise DatasetError("dense retrieval needs an embedder")
+            collection = collection_name_for(repo.name, f"exp-{config.id.lower()}")
+            store = QdrantStore.local(settings.qdrant_path, collection)
+            index_stats = index_chunks(
+                chunks,
+                embedder,
+                store,
+                metadata={
+                    "repo": repo.name,
+                    "commit": repo.commit,
+                    "experiment": config.id,
+                    "chunking": config.chunking.model_dump(),
+                    "embedding_text": config.embedding_text,
+                },
+                embed_text=lambda chunk: embedding_text(chunk, config.embedding_text),
+            )
+            index_seconds = index_stats.seconds
+        retriever = build_retriever(
+            spec, chunks=chunks, embedder=embedder, store=store, reranker=reranker
         )
-        retriever = SemanticRetriever(embedder, store)
-        retriever.retrieve("warm-up query", config.retrieval.top_k)  # exclude model warm-up cost
+        retriever.retrieve("warm-up query", spec.top_k)  # exclude model warm-up cost
 
         question_results: list[QuestionResult] = []
         latencies: list[float] = []
+        stage_samples: dict[str, list[float]] = defaultdict(list)
         for item in truth:
             started = time.perf_counter()
-            hits = retriever.retrieve(item.question.question, config.retrieval.top_k)
+            hits = retriever.retrieve(item.question.question, spec.top_k)
             latencies.append(time.perf_counter() - started)
+            for stage, seconds in getattr(retriever, "timings", {}).items():
+                stage_samples[stage].append(seconds)
 
             chunks_ranked = [h.chunk for h in hits]
             judgement = judge(chunks_ranked, item, config.min_overlap_fraction)
@@ -257,7 +272,8 @@ def run_experiment(
                 )
             )
     finally:
-        store.close()
+        if store is not None:
+            store.close()
         if cache is not None:
             cache.close()
 
@@ -273,8 +289,9 @@ def run_experiment(
         repo=repo.name,
         repo_commit=repo.commit or "",
         chunk_stats=stats,
-        index_seconds=round(index_stats.seconds, 2),
+        index_seconds=round(index_seconds, 2),
         latency_ms=_latency_summary(latencies),
+        stage_latency_ms={k: _latency_summary(v) for k, v in stage_samples.items()},
         n_questions=len(question_results),
         metrics=aggregate([q.metrics for q in question_results]),
         by_category={
@@ -325,7 +342,7 @@ def append_registry(registry: Path, result: ExperimentResult, result_file: Path)
         "repo_commit": result.repo_commit[:8],
         "chunking": _chunking_label(result.config),
         "embedding_model": result.config.embedding_model,
-        "retrieval": f"{result.config.retrieval.method}:top{result.config.retrieval.top_k}",
+        "retrieval": result.config.retrieval.label(),
         "min_overlap_fraction": result.config.min_overlap_fraction,
         "n_questions": result.n_questions,
         "k": k,
