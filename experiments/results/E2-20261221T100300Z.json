@@ -1,0 +1,6195 @@
+{
+  "run_id": "E2-20261221T100300Z",
+  "experiment_id": "E2",
+  "date": "2026-12-21T10:03:00+00:00",
+  "config": {
+    "id": "E2",
+    "description": "Function-level AST chunking (1500-char limit) + semantic search",
+    "hypothesis": "Cutting along definitions gives every chunk a clear identity and removes the cross-function noise of fixed windows, so entity precision and MRR should rise versus E1 (fewer chunks straddling unrelated code), with entity recall at K=10 equal or somewhat higher. It should NOT fix questions whose evidence sits in oversized, boilerplate-heavy functions (they are still split into near-identical parts), nor identifier-heavy misses (those need keyword search). Predicted direction vs E1: precision up, MRR up, recall about equal; magnitude unknown.",
+    "dataset": "datasets/evaluation/questions.json",
+    "repo_url": "https://github.com/fastapi/fastapi",
+    "include_paths": [
+      "fastapi"
+    ],
+    "chunking": {
+      "strategy": "ast-function",
+      "max_chars": 1500,
+      "overlap_chars": 0
+    },
+    "retrieval": {
+      "method": "semantic",
+      "top_k": 10
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "ks": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "min_overlap_fraction": 0.5
+  },
+  "dataset_version": "v1.0",
+  "dataset_status": "frozen",
+  "dataset_sha256": "17eff9bc9be9ea134636304ce9d5ca2dda7b80f20809c0cc68d84249ca5c3c78",
+  "repo": "fastapi/fastapi",
+  "repo_commit": "fa942656050bc6f5db4b0191f8edb54cabc8a7af",
+  "chunk_stats": {
+    "count": 1047,
+    "mean_chars": 845.7,
+    "median_chars": 873.0,
+    "min_chars": 19,
+    "max_chars": 1500,
+    "p95_chars": 1492.0,
+    "oversized": 0,
+    "truncated": 0,
+    "est_tokens_mean": 211.8,
+    "est_tokens_max": 375,
+    "entity_types": {
+      "module": 86,
+      "function": 321,
+      "class_header": 66,
+      "method": 509,
+      "class": 65
+    }
+  },
+  "index_seconds": 29.1,
+  "latency_ms": {
+    "mean": 18.57,
+    "p50": 18.19,
+    "p95": 22.76,
+    "max": 26.59
+  },
+  "n_questions": 50,
+  "metrics": {
+    "entity.mrr": 0.7648526077097505,
+    "file.mrr": 0.9116666666666667,
+    "entity.hit@1": 0.6938775510204082,
+    "entity.precision@1": 0.6938775510204082,
+    "entity.recall@1": 0.25222708130871396,
+    "entity.ndcg@1": 0.6224489795918368,
+    "file.hit@1": 0.88,
+    "file.precision@1": 0.88,
+    "file.recall@1": 0.5813333333333334,
+    "entity.hit@3": 0.8367346938775511,
+    "entity.precision@3": 0.4489795918367347,
+    "entity.recall@3": 0.3657353417557499,
+    "entity.ndcg@3": 0.5072834983105357,
+    "file.hit@3": 0.94,
+    "file.precision@3": 0.7066666666666667,
+    "file.recall@3": 0.74,
+    "entity.hit@5": 0.8571428571428571,
+    "entity.precision@5": 0.34285714285714286,
+    "entity.recall@5": 0.42281341107871717,
+    "entity.ndcg@5": 0.4997986620747366,
+    "file.hit@5": 0.96,
+    "file.precision@5": 0.628,
+    "file.recall@5": 0.8023333333333333,
+    "entity.hit@10": 0.8979591836734694,
+    "entity.precision@10": 0.22244897959183674,
+    "entity.recall@10": 0.4878279883381924,
+    "entity.ndcg@10": 0.5094877394066407,
+    "file.hit@10": 0.96,
+    "file.precision@10": 0.524,
+    "file.recall@10": 0.8363333333333334
+  },
+  "by_category": {
+    "advanced": {
+      "entity.mrr": 0.8222222222222223,
+      "file.mrr": 0.9375,
+      "entity.hit@1": 0.75,
+      "entity.precision@1": 0.75,
+      "entity.recall@1": 0.12972883597883597,
+      "entity.ndcg@1": 0.5833333333333334,
+      "file.hit@1": 0.9166666666666666,
+      "file.precision@1": 0.9166666666666666,
+      "file.recall@1": 0.3638888888888889,
+      "entity.hit@3": 0.8333333333333334,
+      "entity.precision@3": 0.5,
+      "entity.recall@3": 0.21732804232804234,
+      "entity.ndcg@3": 0.4187629882978298,
+      "file.hit@3": 0.9166666666666666,
+      "file.precision@3": 0.8888888888888888,
+      "file.recall@3": 0.6166666666666667,
+      "entity.hit@5": 0.9166666666666666,
+      "entity.precision@5": 0.4166666666666667,
+      "entity.recall@5": 0.2898809523809524,
+      "entity.ndcg@5": 0.4050247657106432,
+      "file.hit@5": 1.0,
+      "file.precision@5": 0.85,
+      "file.recall@5": 0.7652777777777778,
+      "entity.hit@10": 1.0,
+      "entity.precision@10": 0.325,
+      "entity.recall@10": 0.3968253968253968,
+      "entity.ndcg@10": 0.421854956033636,
+      "file.hit@10": 1.0,
+      "file.precision@10": 0.7916666666666666,
+      "file.recall@10": 0.8069444444444445
+    },
+    "basic": {
+      "entity.mrr": 0.85,
+      "file.mrr": 0.95,
+      "entity.hit@1": 0.8,
+      "entity.precision@1": 0.8,
+      "entity.recall@1": 0.46416666666666667,
+      "entity.ndcg@1": 0.75,
+      "file.hit@1": 0.95,
+      "file.precision@1": 0.95,
+      "file.recall@1": 0.9,
+      "entity.hit@3": 0.9,
+      "entity.precision@3": 0.41666666666666663,
+      "entity.recall@3": 0.595,
+      "entity.ndcg@3": 0.6700439636399314,
+      "file.hit@3": 0.95,
+      "file.precision@3": 0.6,
+      "file.recall@3": 0.925,
+      "entity.hit@5": 0.9,
+      "entity.precision@5": 0.28,
+      "entity.recall@5": 0.6366666666666666,
+      "entity.ndcg@5": 0.6756692645341829,
+      "file.hit@5": 0.95,
+      "file.precision@5": 0.47000000000000003,
+      "file.recall@5": 0.925,
+      "entity.hit@10": 0.9,
+      "entity.precision@10": 0.155,
+      "entity.recall@10": 0.6741666666666666,
+      "entity.ndcg@10": 0.6852546466352454,
+      "file.hit@10": 0.95,
+      "file.precision@10": 0.35,
+      "file.recall@10": 0.925
+    },
+    "intermediate": {
+      "entity.mrr": 0.6241830065359477,
+      "file.mrr": 0.8518518518518519,
+      "entity.hit@1": 0.5294117647058824,
+      "entity.precision@1": 0.5294117647058824,
+      "entity.recall@1": 0.08935574229691877,
+      "entity.ndcg@1": 0.5,
+      "file.hit@1": 0.7777777777777778,
+      "file.precision@1": 0.7777777777777778,
+      "file.recall@1": 0.37222222222222223,
+      "entity.hit@3": 0.7647058823529411,
+      "entity.precision@3": 0.4509803921568627,
+      "entity.recall@3": 0.20077030812324928,
+      "entity.ndcg@3": 0.3782856638143329,
+      "file.hit@3": 0.9444444444444444,
+      "file.precision@3": 0.7037037037037037,
+      "file.recall@3": 0.6166666666666667,
+      "entity.hit@5": 0.7647058823529411,
+      "entity.precision@5": 0.3647058823529412,
+      "entity.recall@5": 0.2650560224089636,
+      "entity.ndcg@5": 0.3597912919088655,
+      "file.hit@5": 0.9444444444444444,
+      "file.precision@5": 0.6555555555555556,
+      "file.recall@5": 0.6907407407407408,
+      "entity.hit@10": 0.8235294117647058,
+      "entity.precision@10": 0.22941176470588234,
+      "entity.recall@10": 0.33284313725490194,
+      "entity.ndcg@10": 0.36456157798922684,
+      "file.hit@10": 0.9444444444444444,
+      "file.precision@10": 0.5388888888888889,
+      "file.recall@10": 0.7574074074074074
+    }
+  },
+  "questions": [
+    {
+      "id": "B01",
+      "category": "basic",
+      "difficulty": "easy",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 1.0,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 1.0,
+        "entity.ndcg@3": 1.0,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.3333333333333333,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.2,
+        "entity.recall@5": 1.0,
+        "entity.ndcg@5": 1.0,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.2,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.1,
+        "entity.recall@10": 1.0,
+        "entity.ndcg@10": 1.0,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.2,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/applications.py:54-69 FastAPI (primary)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/applications.py:54-68",
+          "score": 0.8363,
+          "covers": [
+            "FastAPI"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/cli.py:8-13",
+          "score": 0.7422,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/__init__.py:1-25",
+          "score": 0.7346,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/middleware/asyncexitstack.py:9-13",
+          "score": 0.73,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/__main__.py:1-3",
+          "score": 0.715,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/security/oauth2.py:330-341",
+          "score": 0.7011,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/exceptions.py:161-164",
+          "score": 0.7004,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:2418-2443",
+          "score": 0.6984,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/routing.py:4833-4855",
+          "score": 0.6982,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/applications.py:1113-1144",
+          "score": 0.695,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "category": "basic",
+      "difficulty": "easy",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.5,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 0.5,
+        "entity.ndcg@3": 0.7601875334318685,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.3333333333333333,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.2,
+        "entity.recall@5": 0.5,
+        "entity.ndcg@5": 0.7601875334318685,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.2,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.1,
+        "entity.recall@10": 0.5,
+        "entity.ndcg@10": 0.7601875334318685,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.1,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/routing.py:2418-2444 APIRouter (primary)",
+        "fastapi/routing.py:3451-3664 APIRouter.include_router (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/routing.py:2418-2443",
+          "score": 0.7354,
+          "covers": [
+            "APIRouter"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/exceptions.py:10-14",
+          "score": 0.7178,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/openapi/models.py:303-316",
+          "score": 0.7025,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/applications.py:2881-2918",
+          "score": 0.6942,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/applications.py:4482-4519",
+          "score": 0.6942,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/applications.py:4083-4120",
+          "score": 0.6942,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/applications.py:2078-2115",
+          "score": 0.6942,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/applications.py:3684-3721",
+          "score": 0.6942,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:4886-4923",
+          "score": 0.6942,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/applications.py:2477-2514",
+          "score": 0.6942,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "category": "basic",
+      "difficulty": "easy",
+      "metrics": {
+        "entity.mrr": 0.0,
+        "file.mrr": 0.0,
+        "entity.hit@1": 0.0,
+        "entity.precision@1": 0.0,
+        "entity.recall@1": 0.0,
+        "entity.ndcg@1": 0.0,
+        "file.hit@1": 0.0,
+        "file.precision@1": 0.0,
+        "file.recall@1": 0.0,
+        "entity.hit@3": 0.0,
+        "entity.precision@3": 0.0,
+        "entity.recall@3": 0.0,
+        "entity.ndcg@3": 0.0,
+        "file.hit@3": 0.0,
+        "file.precision@3": 0.0,
+        "file.recall@3": 0.0,
+        "entity.hit@5": 0.0,
+        "entity.precision@5": 0.0,
+        "entity.recall@5": 0.0,
+        "entity.ndcg@5": 0.0,
+        "file.hit@5": 0.0,
+        "file.precision@5": 0.0,
+        "file.recall@5": 0.0,
+        "entity.hit@10": 0.0,
+        "entity.precision@10": 0.0,
+        "entity.recall@10": 0.0,
+        "entity.ndcg@10": 0.0,
+        "file.hit@10": 0.0,
+        "file.precision@10": 0.0,
+        "file.recall@10": 0.0
+      },
+      "expected": [
+        "fastapi/param_functions.py:2391-2519 Depends (primary)",
+        "fastapi/params.py:791-803 Depends (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/routing.py:6576-6612",
+          "score": 0.7784,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/routing.py:4546-4582",
+          "score": 0.7784,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:4138-4174",
+          "score": 0.7784,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:5357-5393",
+          "score": 0.7784,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/routing.py:5760-5796",
+          "score": 0.7784,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/routing.py:4954-4990",
+          "score": 0.7784,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/routing.py:3735-3771",
+          "score": 0.7784,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:6168-6204",
+          "score": 0.7784,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:2666-2702",
+          "score": 0.7749,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/applications.py:4267-4303",
+          "score": 0.7749,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "category": "basic",
+      "difficulty": "easy",
+      "metrics": {
+        "entity.mrr": 0.5,
+        "file.mrr": 1.0,
+        "entity.hit@1": 0.0,
+        "entity.precision@1": 0.0,
+        "entity.recall@1": 0.0,
+        "entity.ndcg@1": 0.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 0.5,
+        "entity.ndcg@3": 0.4796249331362629,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.2,
+        "entity.recall@5": 0.5,
+        "entity.ndcg@5": 0.4796249331362629,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.8,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.1,
+        "entity.recall@10": 0.5,
+        "entity.ndcg@10": 0.4796249331362629,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.6,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/security/oauth2.py:433-441 OAuth2PasswordBearer (primary)",
+        "fastapi/security/oauth2.py:536-544 OAuth2PasswordBearer.__call__ (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/security/oauth2.py:547-551",
+          "score": 0.8629,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/security/oauth2.py:433-440",
+          "score": 0.8422,
+          "covers": [
+            "OAuth2PasswordBearer"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/security/oauth2.py:14-54",
+          "score": 0.7755,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/openapi/models.py:362-363",
+          "score": 0.7695,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/security/oauth2.py:162-199",
+          "score": 0.7597,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/security/oauth2.py:442-486",
+          "score": 0.7594,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/openapi/models.py:366-367",
+          "score": 0.7553,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/openapi/models.py:370-372",
+          "score": 0.7537,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/security/oauth2.py:330-341",
+          "score": 0.7478,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/openapi/models.py:382-384",
+          "score": 0.7461,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "category": "basic",
+      "difficulty": "easy",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.5,
+        "entity.ndcg@1": 0.5,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 0.5,
+        "entity.ndcg@3": 0.38009376671593426,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.3333333333333333,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.2,
+        "entity.recall@5": 0.5,
+        "entity.ndcg@5": 0.38009376671593426,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.2,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.1,
+        "entity.recall@10": 0.5,
+        "entity.ndcg@10": 0.38009376671593426,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.1,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/exceptions.py:17-44 HTTPException (primary)",
+        "fastapi/exceptions.py:45-83 HTTPException.__init__ (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/exceptions.py:45-83",
+          "score": 0.7833,
+          "covers": [
+            "HTTPException.__init__"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/routing.py:805-828",
+          "score": 0.7716,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/openapi/utils.py:387-409",
+          "score": 0.7673,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:395-410",
+          "score": 0.762,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/routing.py:1135-1170",
+          "score": 0.7614,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/routing.py:1199-1219",
+          "score": 0.757,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/exception_handlers.py:11-17",
+          "score": 0.7558,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:6543-6575",
+          "score": 0.7542,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:3037-3069",
+          "score": 0.7542,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/applications.py:4638-4670",
+          "score": 0.7542,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "category": "basic",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.3333333333333333,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 0.3333333333333333,
+        "entity.ndcg@3": 0.5316519652587917,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.3333333333333333,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.2,
+        "entity.recall@5": 0.3333333333333333,
+        "entity.ndcg@5": 0.5316519652587917,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.2,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.1,
+        "entity.recall@10": 0.3333333333333333,
+        "entity.ndcg@10": 0.5316519652587917,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.1,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/background.py:12-40 BackgroundTasks (primary)",
+        "fastapi/background.py:41-62 BackgroundTasks.add_task (primary)",
+        "fastapi/background.py:64-67 BackgroundTasks.__call__ (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/background.py:41-62",
+          "score": 0.7574,
+          "covers": [
+            "BackgroundTasks.add_task"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/param_functions.py:2430-2455",
+          "score": 0.7422,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/applications.py:2953-2995",
+          "score": 0.7379,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:379-392",
+          "score": 0.7311,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/telemetry/_api.py:247-251",
+          "score": 0.7267,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/applications.py:4155-4194",
+          "score": 0.7265,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/applications.py:4554-4596",
+          "score": 0.7241,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/telemetry/_api.py:197-205",
+          "score": 0.7237,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:2549-2591",
+          "score": 0.7213,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/applications.py:2597-2632",
+          "score": 0.7153,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "category": "basic",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.2,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.4,
+        "entity.ndcg@3": 0.7984848580994974,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.6666666666666666,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.4,
+        "entity.ndcg@5": 0.6331583852663827,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.6,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 0.4,
+        "entity.ndcg@10": 0.6331583852663827,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.3,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/datastructures.py:21-65 UploadFile (primary)",
+        "fastapi/datastructures.py:66-84 UploadFile.write (supporting)",
+        "fastapi/datastructures.py:86-102 UploadFile.read (supporting)",
+        "fastapi/datastructures.py:104-122 UploadFile.seek (supporting)",
+        "fastapi/datastructures.py:124-130 UploadFile.close (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/datastructures.py:21-64",
+          "score": 0.793,
+          "covers": [
+            "UploadFile"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/middleware/asyncexitstack.py:6-8",
+          "score": 0.7455,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/datastructures.py:66-84",
+          "score": 0.7334,
+          "covers": [
+            "UploadFile.write"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:440-476",
+          "score": 0.7134,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/datastructures.py:132-136",
+          "score": 0.7132,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/routing.py:140-171",
+          "score": 0.711,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/dependencies/utils.py:1188-1209",
+          "score": 0.7057,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/sse.py:52-82",
+          "score": 0.7039,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/_compat/shared.py:145-153",
+          "score": 0.7031,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:2392-2415",
+          "score": 0.7026,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "category": "basic",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.5,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.5,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.5,
+        "entity.ndcg@3": 0.6131471927654584,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.6666666666666666,
+        "file.recall@3": 0.5,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.5,
+        "entity.ndcg@5": 0.6131471927654584,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.4,
+        "file.recall@5": 0.5,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 0.5,
+        "entity.ndcg@10": 0.6131471927654584,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.2,
+        "file.recall@10": 0.5
+      },
+      "expected": [
+        "fastapi/openapi/utils.py:577-663 get_openapi (primary)",
+        "fastapi/applications.py:1113-1146 FastAPI.openapi (primary)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/applications.py:1113-1144",
+          "score": 0.7915,
+          "covers": [
+            "FastAPI.openapi"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/applications.py:1145-1146",
+          "score": 0.7424,
+          "covers": [
+            "FastAPI.openapi"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/params.py:452-492",
+          "score": 0.7413,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/params.py:274-314",
+          "score": 0.7413,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/params.py:742-783",
+          "score": 0.7312,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/params.py:184-223",
+          "score": 0.7274,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/params.py:362-402",
+          "score": 0.7259,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/params.py:653-694",
+          "score": 0.7252,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/sse.py:1-17",
+          "score": 0.7232,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/params.py:69-88",
+          "score": 0.7219,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "category": "basic",
+      "difficulty": "easy",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 1.0,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 1.0,
+        "entity.ndcg@3": 1.0,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.3333333333333333,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.2,
+        "entity.recall@5": 1.0,
+        "entity.ndcg@5": 1.0,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.2,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 1.0,
+        "entity.ndcg@10": 1.0,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.3,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/encoders.py:129-366 jsonable_encoder (primary)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/encoders.py:129-180",
+          "score": 0.8309,
+          "covers": [
+            "jsonable_encoder"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/_compat/v2.py:478-482",
+          "score": 0.767,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/_compat/v2.py:57-59",
+          "score": 0.757,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/_compat/v2.py:1-40",
+          "score": 0.7454,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/types.py:1-12",
+          "score": 0.7396,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/_compat/shared.py:1-43",
+          "score": 0.7328,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/datastructures.py:138-147",
+          "score": 0.7318,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/encoders.py:1-49",
+          "score": 0.7314,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/_compat/v2.py:73-96",
+          "score": 0.7279,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/encoders.py:318-355",
+          "score": 0.7277,
+          "covers": [
+            "jsonable_encoder"
+          ],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "category": "basic",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 1.0,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 1.0,
+        "entity.ndcg@3": 1.0,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.6666666666666666,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.2,
+        "entity.recall@5": 1.0,
+        "entity.ndcg@5": 1.0,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.4,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.1,
+        "entity.recall@10": 1.0,
+        "entity.ndcg@10": 1.0,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.2,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/exception_handlers.py:11-17 http_exception_handler (primary)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/exception_handlers.py:11-17",
+          "score": 0.779,
+          "covers": [
+            "http_exception_handler"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/exception_handlers.py:20-26",
+          "score": 0.7728,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/exceptions.py:17-43",
+          "score": 0.7521,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:507-540",
+          "score": 0.7464,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/exceptions.py:45-83",
+          "score": 0.7363,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/openapi/utils.py:516-532",
+          "score": 0.7327,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/routing.py:805-828",
+          "score": 0.7274,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/_body_limit.py:65-71",
+          "score": 0.7251,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/routing.py:1171-1198",
+          "score": 0.7247,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/telemetry/_asgi.py:100-126",
+          "score": 0.7235,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "category": "basic",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 1.0,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 1.0,
+        "entity.ndcg@3": 1.0,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.6666666666666666,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.6,
+        "entity.recall@5": 1.0,
+        "entity.ndcg@5": 1.0,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.6,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.3,
+        "entity.recall@10": 1.0,
+        "entity.ndcg@10": 1.0,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.5,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/openapi/docs.py:40-194 get_swagger_ui_html (primary)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/openapi/docs.py:131-169",
+          "score": 0.8611,
+          "covers": [
+            "get_swagger_ui_html"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/openapi/docs.py:40-88",
+          "score": 0.8547,
+          "covers": [
+            "get_swagger_ui_html"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/applications.py:1164-1191",
+          "score": 0.8004,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/applications.py:906-941",
+          "score": 0.7961,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/openapi/docs.py:89-129",
+          "score": 0.7788,
+          "covers": [
+            "get_swagger_ui_html"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/applications.py:761-796",
+          "score": 0.777,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/openapi/docs.py:22-37",
+          "score": 0.7738,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/openapi/docs.py:301-341",
+          "score": 0.7588,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:485-526",
+          "score": 0.7578,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/param_functions.py:261-303",
+          "score": 0.7526,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "category": "basic",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.3333333333333333,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.6666666666666666,
+        "entity.ndcg@3": 0.8670870086853021,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.6666666666666666,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.6666666666666666,
+        "entity.ndcg@5": 0.8670870086853021,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.4,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 0.6666666666666666,
+        "entity.ndcg@10": 0.8670870086853021,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.2,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/sse.py:20-33 EventSourceResponse (primary)",
+        "fastapi/sse.py:52-147 ServerSentEvent (primary)",
+        "fastapi/sse.py:165-233 format_sse_event (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/sse.py:20-33",
+          "score": 0.8258,
+          "covers": [
+            "EventSourceResponse"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/sse.py:52-82",
+          "score": 0.7761,
+          "covers": [
+            "ServerSentEvent"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:1171-1198",
+          "score": 0.724,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:6507-6542",
+          "score": 0.6992,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/applications.py:4602-4637",
+          "score": 0.6992,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/applications.py:2953-2995",
+          "score": 0.6966,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/applications.py:4155-4194",
+          "score": 0.6961,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/applications.py:4958-4999",
+          "score": 0.6939,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/routing.py:1010-1051",
+          "score": 0.6936,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:4477-4512",
+          "score": 0.6873,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "category": "basic",
+      "difficulty": "easy",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.5,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 0.5,
+        "entity.ndcg@3": 0.6131471927654584,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.3333333333333333,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 1.0,
+        "entity.ndcg@5": 0.8772153153380493,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.4,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 1.0,
+        "entity.ndcg@10": 0.8772153153380493,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.3,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/exceptions.py:86-127 WebSocketException (primary)",
+        "fastapi/exceptions.py:128-154 WebSocketException.__init__ (primary)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/exceptions.py:128-154",
+          "score": 0.8042,
+          "covers": [
+            "WebSocketException.__init__"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/exception_handlers.py:29-34",
+          "score": 0.7997,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/telemetry/_asgi.py:438-469",
+          "score": 0.7766,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/exceptions.py:86-126",
+          "score": 0.7478,
+          "covers": [
+            "WebSocketException"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/telemetry/_asgi.py:100-126",
+          "score": 0.7456,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/exceptions.py:224-224",
+          "score": 0.7268,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/telemetry/_api.py:193-194",
+          "score": 0.7249,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:863-875",
+          "score": 0.7134,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:1033-1057",
+          "score": 0.6984,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/telemetry/_asgi.py:364-396",
+          "score": 0.6984,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B14",
+      "category": "basic",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.3333333333333333,
+        "entity.ndcg@1": 0.5,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.5,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.6666666666666666,
+        "entity.ndcg@3": 0.47909091485969846,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.6666666666666666,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.6666666666666666,
+        "entity.ndcg@5": 0.47909091485969846,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.6,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 0.6666666666666666,
+        "entity.ndcg@10": 0.47909091485969846,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.6,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/exceptions.py:212-212 RequestValidationError (supporting)",
+        "fastapi/exceptions.py:213-221 RequestValidationError.__init__ (primary)",
+        "fastapi/exception_handlers.py:20-26 request_validation_exception_handler (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/exception_handlers.py:20-26",
+          "score": 0.7817,
+          "covers": [
+            "request_validation_exception_handler"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/telemetry/_api.py:158-181",
+          "score": 0.7752,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/exceptions.py:212-212",
+          "score": 0.7549,
+          "covers": [
+            "RequestValidationError"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/exceptions.py:174-174",
+          "score": 0.7353,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/routing.py:507-540",
+          "score": 0.7174,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/exceptions.py:17-43",
+          "score": 0.717,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/exception_handlers.py:29-34",
+          "score": 0.7165,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/telemetry/_asgi.py:100-126",
+          "score": 0.7156,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/exception_handlers.py:11-17",
+          "score": 0.7153,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/_compat/v2.py:406-411",
+          "score": 0.7126,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B15",
+      "category": "basic",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.25,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.5,
+        "entity.ndcg@3": 0.8670870086853021,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.6666666666666666,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.5,
+        "entity.ndcg@5": 0.7780158492147935,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.8,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.3,
+        "entity.recall@10": 0.75,
+        "entity.ndcg@10": 0.8498172579519775,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.7,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/security/api_key.py:147-178 APIKeyHeader (primary)",
+        "fastapi/security/api_key.py:230-232 APIKeyHeader.__call__ (primary)",
+        "fastapi/security/api_key.py:47-52 APIKeyBase.check_api_key (supporting)",
+        "fastapi/security/api_key.py:31-45 APIKeyBase.make_not_authenticated_error (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/security/api_key.py:147-177",
+          "score": 0.7894,
+          "covers": [
+            "APIKeyHeader"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/security/api_key.py:230-232",
+          "score": 0.7539,
+          "covers": [
+            "APIKeyHeader.__call__"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/openapi/models.py:337-340",
+          "score": 0.7478,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/security/api_key.py:55-85",
+          "score": 0.7458,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/security/api_key.py:179-221",
+          "score": 0.745,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/security/api_key.py:318-320",
+          "score": 0.7251,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/openapi/models.py:319-323",
+          "score": 0.7202,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/security/api_key.py:235-265",
+          "score": 0.7168,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/security/api_key.py:47-52",
+          "score": 0.7167,
+          "covers": [
+            "APIKeyBase.check_api_key"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/param_functions.py:2522-2562",
+          "score": 0.7149,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B16",
+      "category": "basic",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 0.5,
+        "file.mrr": 1.0,
+        "entity.hit@1": 0.0,
+        "entity.precision@1": 0.0,
+        "entity.recall@1": 0.0,
+        "entity.ndcg@1": 0.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 0.5,
+        "entity.ndcg@3": 0.4796249331362629,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.2,
+        "entity.recall@5": 0.5,
+        "entity.ndcg@5": 0.4796249331362629,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.8,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 1.0,
+        "entity.ndcg@10": 0.5995311664203287,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.7,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/security/oauth2.py:14-58 OAuth2PasswordRequestForm (primary)",
+        "fastapi/security/oauth2.py:59-159 OAuth2PasswordRequestForm.__init__ (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/security/oauth2.py:162-199",
+          "score": 0.7853,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/security/oauth2.py:14-54",
+          "score": 0.7835,
+          "covers": [
+            "OAuth2PasswordRequestForm"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/security/oauth2.py:547-551",
+          "score": 0.7651,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/openapi/models.py:382-384",
+          "score": 0.7526,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/security/oauth2.py:433-440",
+          "score": 0.7474,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/security/oauth2.py:330-341",
+          "score": 0.739,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/openapi/models.py:375-379",
+          "score": 0.7389,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/security/oauth2.py:59-98",
+          "score": 0.7378,
+          "covers": [
+            "OAuth2PasswordRequestForm.__init__"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/security/oauth2.py:343-388",
+          "score": 0.7314,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/openapi/models.py:362-363",
+          "score": 0.7204,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B17",
+      "category": "basic",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.3333333333333333,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 0.3333333333333333,
+        "entity.ndcg@3": 0.5316519652587917,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.6666666666666666,
+        "entity.ndcg@5": 0.6344874928748538,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.8,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 0.6666666666666666,
+        "entity.ndcg@10": 0.6344874928748538,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.6,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/security/http.py:224-255 HTTPBearer (primary)",
+        "fastapi/security/http.py:305-320 HTTPBearer.__call__ (primary)",
+        "fastapi/security/http.py:29-66 HTTPAuthorizationCredentials (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/security/http.py:224-254",
+          "score": 0.8301,
+          "covers": [
+            "HTTPBearer"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/security/http.py:107-140",
+          "score": 0.7931,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/security/http.py:323-359",
+          "score": 0.7682,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/security/oauth2.py:547-551",
+          "score": 0.7636,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/security/http.py:29-66",
+          "score": 0.759,
+          "covers": [
+            "HTTPAuthorizationCredentials"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/openapi/models.py:348-350",
+          "score": 0.7578,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/security/http.py:256-298",
+          "score": 0.7462,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/security/oauth2.py:433-440",
+          "score": 0.7448,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/security/http.py:16-26",
+          "score": 0.7348,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/param_functions.py:2522-2562",
+          "score": 0.7333,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B18",
+      "category": "basic",
+      "difficulty": "hard",
+      "metrics": {
+        "entity.mrr": 0.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 0.0,
+        "entity.precision@1": 0.0,
+        "entity.recall@1": 0.0,
+        "entity.ndcg@1": 0.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 0.0,
+        "entity.precision@3": 0.0,
+        "entity.recall@3": 0.0,
+        "entity.ndcg@3": 0.0,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 0.0,
+        "entity.precision@5": 0.0,
+        "entity.recall@5": 0.0,
+        "entity.ndcg@5": 0.0,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.8,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 0.0,
+        "entity.precision@10": 0.0,
+        "entity.recall@10": 0.0,
+        "entity.ndcg@10": 0.0,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.7,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/routing.py:1222-1257 APIRoute (primary)",
+        "fastapi/routing.py:1328-1353 APIRoute.get_route_handler (primary)",
+        "fastapi/routing.py:1258-1326 APIRoute.__init__ (supporting)",
+        "fastapi/routing.py:1054-1219 _populate_api_route_state (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/routing.py:2418-2443",
+          "score": 0.8126,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/routing.py:4022-4064",
+          "score": 0.8107,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:4833-4855",
+          "score": 0.8099,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:5644-5685",
+          "score": 0.8076,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/applications.py:4155-4194",
+          "score": 0.8071,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/applications.py:2953-2995",
+          "score": 0.8057,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/applications.py:2150-2191",
+          "score": 0.8054,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:6047-6069",
+          "score": 0.8045,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/routing.py:6863-6885",
+          "score": 0.8045,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:6455-6477",
+          "score": 0.8014,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "B19",
+      "category": "basic",
+      "difficulty": "easy",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 1.0,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 1.0,
+        "entity.ndcg@3": 1.0,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.3333333333333333,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.2,
+        "entity.recall@5": 1.0,
+        "entity.ndcg@5": 1.0,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.4,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.1,
+        "entity.recall@10": 1.0,
+        "entity.ndcg@10": 1.0,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.2,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/utils.py:95-100 generate_unique_id (primary)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/utils.py:95-100",
+          "score": 0.8859,
+          "covers": [
+            "generate_unique_id"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/openapi/utils.py:258-270",
+          "score": 0.8476,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:1118-1134",
+          "score": 0.7938,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/applications.py:1698-1736",
+          "score": 0.7859,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/utils.py:80-92",
+          "score": 0.785,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/openapi/utils.py:279-300",
+          "score": 0.7778,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/routing.py:3523-3561",
+          "score": 0.776,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:2638-2668",
+          "score": 0.772,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:3285-3322",
+          "score": 0.7526,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/applications.py:2477-2514",
+          "score": 0.7526,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "B20",
+      "category": "basic",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.5,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 1.0,
+        "entity.ndcg@3": 1.0,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 1.0,
+        "entity.ndcg@5": 1.0,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.6,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 1.0,
+        "entity.ndcg@10": 1.0,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.4,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/responses.py:69-93 ORJSONResponse (primary)",
+        "fastapi/responses.py:94-98 ORJSONResponse.render (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/responses.py:69-92",
+          "score": 0.7827,
+          "covers": [
+            "ORJSONResponse"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/responses.py:94-98",
+          "score": 0.7669,
+          "covers": [
+            "ORJSONResponse.render"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/responses.py:39-62",
+          "score": 0.7528,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:336-376",
+          "score": 0.7336,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/routing.py:780-804",
+          "score": 0.7288,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/applications.py:3400-3435",
+          "score": 0.7168,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/routing.py:5288-5323",
+          "score": 0.7168,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/applications.py:2597-2632",
+          "score": 0.7039,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/routing.py:4477-4512",
+          "score": 0.7039,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/responses.py:20-22",
+          "score": 0.7033,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "I01",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 0.0,
+        "file.mrr": 0.0,
+        "entity.hit@1": 0.0,
+        "entity.precision@1": 0.0,
+        "entity.recall@1": 0.0,
+        "entity.ndcg@1": 0.0,
+        "file.hit@1": 0.0,
+        "file.precision@1": 0.0,
+        "file.recall@1": 0.0,
+        "entity.hit@3": 0.0,
+        "entity.precision@3": 0.0,
+        "entity.recall@3": 0.0,
+        "entity.ndcg@3": 0.0,
+        "file.hit@3": 0.0,
+        "file.precision@3": 0.0,
+        "file.recall@3": 0.0,
+        "entity.hit@5": 0.0,
+        "entity.precision@5": 0.0,
+        "entity.recall@5": 0.0,
+        "entity.ndcg@5": 0.0,
+        "file.hit@5": 0.0,
+        "file.precision@5": 0.0,
+        "file.recall@5": 0.0,
+        "entity.hit@10": 0.0,
+        "entity.precision@10": 0.0,
+        "entity.recall@10": 0.0,
+        "entity.ndcg@10": 0.0,
+        "file.hit@10": 0.0,
+        "file.precision@10": 0.0,
+        "file.recall@10": 0.0
+      },
+      "expected": [
+        "fastapi/dependencies/utils.py:338-424 get_dependant (primary)",
+        "fastapi/dependencies/models.py:35-56 Dependant (primary)",
+        "fastapi/dependencies/utils.py:458-620 analyze_param (supporting)",
+        "fastapi/dependencies/utils.py:427-448 add_non_field_param_to_dependency (supporting)",
+        "fastapi/dependencies/utils.py:623-636 add_param_to_fields (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/routing.py:5760-5796",
+          "score": 0.8071,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/routing.py:5357-5393",
+          "score": 0.8071,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:4954-4990",
+          "score": 0.8071,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:4546-4582",
+          "score": 0.8071,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/routing.py:6168-6204",
+          "score": 0.8071,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/routing.py:4138-4174",
+          "score": 0.8071,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/routing.py:3735-3771",
+          "score": 0.8071,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:6576-6612",
+          "score": 0.8071,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:2666-2702",
+          "score": 0.8026,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/applications.py:3868-3904",
+          "score": 0.8026,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "I02",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "metrics": {
+        "entity.mrr": 0.3333333333333333,
+        "file.mrr": 0.3333333333333333,
+        "entity.hit@1": 0.0,
+        "entity.precision@1": 0.0,
+        "entity.recall@1": 0.0,
+        "entity.ndcg@1": 0.0,
+        "file.hit@1": 0.0,
+        "file.precision@1": 0.0,
+        "file.recall@1": 0.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 0.25,
+        "entity.ndcg@3": 0.26582598262939583,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.3333333333333333,
+        "file.recall@3": 0.5,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.25,
+        "entity.ndcg@5": 0.2385191169365424,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.4,
+        "file.recall@5": 0.5,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 0.25,
+        "entity.ndcg@10": 0.2385191169365424,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.2,
+        "file.recall@10": 0.5
+      },
+      "expected": [
+        "fastapi/dependencies/utils.py:690-870 solve_dependencies (primary)",
+        "fastapi/dependencies/utils.py:639-678 _solve_generator (primary)",
+        "fastapi/dependencies/models.py:87-101 _get_cache_key (supporting)",
+        "fastapi/dependencies/utils.py:681-687 SolvedDependency (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/param_functions.py:2430-2455",
+          "score": 0.8036,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/applications.py:351-392",
+          "score": 0.7761,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/dependencies/utils.py:787-819",
+          "score": 0.7622,
+          "covers": [
+            "solve_dependencies"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/param_functions.py:2391-2429",
+          "score": 0.7615,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/dependencies/utils.py:754-786",
+          "score": 0.7579,
+          "covers": [
+            "solve_dependencies"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/routing.py:4954-4990",
+          "score": 0.7527,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/routing.py:4546-4582",
+          "score": 0.7527,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:6168-6204",
+          "score": 0.7527,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/routing.py:6576-6612",
+          "score": 0.7527,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:5760-5796",
+          "score": 0.7527,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "I03",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "metrics": {
+        "entity.mrr": 0.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 0.0,
+        "entity.precision@1": 0.0,
+        "entity.recall@1": 0.0,
+        "entity.ndcg@1": 0.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.5,
+        "entity.hit@3": 0.0,
+        "entity.precision@3": 0.0,
+        "entity.recall@3": 0.0,
+        "entity.ndcg@3": 0.0,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.3333333333333333,
+        "file.recall@3": 0.5,
+        "entity.hit@5": 0.0,
+        "entity.precision@5": 0.0,
+        "entity.recall@5": 0.0,
+        "entity.ndcg@5": 0.0,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.6,
+        "file.recall@5": 0.5,
+        "entity.hit@10": 0.0,
+        "entity.precision@10": 0.0,
+        "entity.recall@10": 0.0,
+        "entity.ndcg@10": 0.0,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.5,
+        "file.recall@10": 0.5
+      },
+      "expected": [
+        "fastapi/routing.py:142-181 request_response (primary)",
+        "fastapi/routing.py:379-392 run_endpoint_function (primary)",
+        "fastapi/routing.py:336-376 serialize_response (primary)",
+        "fastapi/dependencies/utils.py:690-870 solve_dependencies (supporting)",
+        "fastapi/routing.py:395-410 _build_response_args (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/routing.py:4477-4512",
+          "score": 0.7556,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/applications.py:2597-2632",
+          "score": 0.7556,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/applications.py:1794-1829",
+          "score": 0.754,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:3666-3701",
+          "score": 0.754,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/routing.py:6507-6542",
+          "score": 0.754,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/applications.py:4602-4637",
+          "score": 0.754,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/routing.py:4069-4104",
+          "score": 0.7491,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/applications.py:2193-2228",
+          "score": 0.7491,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/routing.py:5288-5323",
+          "score": 0.7439,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/applications.py:3400-3435",
+          "score": 0.7439,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "I04",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.14285714285714285,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.3333333333333333,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.2857142857142857,
+        "entity.ndcg@3": 0.7039180890341347,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 0.3333333333333333,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.2857142857142857,
+        "entity.ndcg@5": 0.5906222333696757,
+        "file.hit@5": 1.0,
+        "file.precision@5": 1.0,
+        "file.recall@5": 0.3333333333333333,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.3,
+        "entity.recall@10": 0.42857142857142855,
+        "entity.ndcg@10": 0.5747106007001324,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.8,
+        "file.recall@10": 0.3333333333333333
+      },
+      "expected": [
+        "fastapi/security/oauth2.py:433-441 OAuth2PasswordBearer (primary)",
+        "fastapi/security/oauth2.py:330-342 OAuth2 (primary)",
+        "fastapi/security/base.py:4-6 SecurityBase (primary)",
+        "fastapi/security/oauth2.py:343-399 OAuth2.__init__ (supporting)",
+        "fastapi/security/oauth2.py:401-421 OAuth2.make_not_authenticated_error (supporting)",
+        "fastapi/security/oauth2.py:442-534 OAuth2PasswordBearer.__init__ (supporting)",
+        "fastapi/openapi/models.py:382-384 OAuth2 (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/security/oauth2.py:433-440",
+          "score": 0.7673,
+          "covers": [
+            "OAuth2PasswordBearer"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/security/oauth2.py:547-551",
+          "score": 0.7549,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/security/oauth2.py:330-341",
+          "score": 0.7211,
+          "covers": [
+            "OAuth2"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/security/oauth2.py:162-199",
+          "score": 0.7018,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/security/oauth2.py:14-54",
+          "score": 0.6995,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/security/oauth2.py:59-98",
+          "score": 0.6706,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/security/http.py:29-66",
+          "score": 0.6615,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/security/oauth2.py:389-399",
+          "score": 0.6555,
+          "covers": [
+            "OAuth2.__init__"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/security/http.py:224-254",
+          "score": 0.6552,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/security/oauth2.py:653-664",
+          "score": 0.6521,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "I05",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 0.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 0.0,
+        "entity.precision@1": 0.0,
+        "entity.recall@1": 0.0,
+        "entity.ndcg@1": 0.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 0.0,
+        "entity.precision@3": 0.0,
+        "entity.recall@3": 0.0,
+        "entity.ndcg@3": 0.0,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.3333333333333333,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 0.0,
+        "entity.precision@5": 0.0,
+        "entity.recall@5": 0.0,
+        "entity.ndcg@5": 0.0,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.2,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 0.0,
+        "entity.precision@10": 0.0,
+        "entity.recall@10": 0.0,
+        "entity.ndcg@10": 0.0,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.1,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/params.py:28-30 Param (primary)",
+        "fastapi/params.py:499-499 Body (primary)",
+        "fastapi/params.py:615-615 Form (primary)",
+        "fastapi/params.py:703-703 File (primary)",
+        "fastapi/params.py:143-145 Path (supporting)",
+        "fastapi/params.py:233-235 Query (supporting)",
+        "fastapi/params.py:321-323 Header (supporting)",
+        "fastapi/params.py:411-413 Cookie (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/params.py:21-25",
+          "score": 0.7583,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/openapi/models.py:219-223",
+          "score": 0.7542,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/param_functions.py:1386-1434",
+          "score": 0.7488,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/dependencies/utils.py:458-493",
+          "score": 0.7421,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/applications.py:322-350",
+          "score": 0.7387,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/security/api_key.py:55-85",
+          "score": 0.7376,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/param_functions.py:304-339",
+          "score": 0.7318,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/param_functions.py:63-111",
+          "score": 0.7284,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:798-832",
+          "score": 0.7278,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:959-963",
+          "score": 0.725,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "I06",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.25,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.5,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 0.25,
+        "entity.ndcg@3": 0.46927872602275644,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.6666666666666666,
+        "file.recall@3": 0.5,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.5,
+        "entity.ndcg@5": 0.5585075862632192,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.8,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 0.5,
+        "entity.ndcg@10": 0.5585075862632192,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.9,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/applications.py:54-69 FastAPI (primary)",
+        "fastapi/routing.py:2418-2444 APIRouter (primary)",
+        "fastapi/routing.py:1222-1257 APIRoute (primary)",
+        "fastapi/routing.py:878-878 APIWebSocketRoute (primary)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/applications.py:54-68",
+          "score": 0.773,
+          "covers": [
+            "FastAPI"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/applications.py:43-51",
+          "score": 0.7281,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/__init__.py:1-25",
+          "score": 0.7228,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:2418-2443",
+          "score": 0.7184,
+          "covers": [
+            "APIRouter"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/routing.py:2517-2560",
+          "score": 0.7127,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/routing.py:3451-3486",
+          "score": 0.7009,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/routing.py:1492-1526",
+          "score": 0.7003,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/applications.py:1563-1598",
+          "score": 0.6933,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/routing.py:1841-1867",
+          "score": 0.6847,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:140-171",
+          "score": 0.6832,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "I07",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.16666666666666666,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.5,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 1.0,
+        "entity.recall@3": 0.3333333333333333,
+        "entity.ndcg@3": 0.617319681505689,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.8,
+        "entity.recall@5": 0.3333333333333333,
+        "entity.ndcg@5": 0.5179618689643684,
+        "file.hit@5": 1.0,
+        "file.precision@5": 1.0,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.4,
+        "entity.recall@10": 0.3333333333333333,
+        "entity.ndcg@10": 0.48401862918875027,
+        "file.hit@10": 1.0,
+        "file.precision@10": 1.0,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/routing.py:3451-3664 APIRouter.include_router (primary)",
+        "fastapi/routing.py:1384-1406 _RouterIncludeContext (primary)",
+        "fastapi/routing.py:1721-1736 _IncludedRouter (primary)",
+        "fastapi/routing.py:1407-1455 _RouterIncludeContext.for_include (supporting)",
+        "fastapi/routing.py:254-271 _merge_lifespan_context (supporting)",
+        "fastapi/applications.py:1563-1792 FastAPI.include_router (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/routing.py:3638-3664",
+          "score": 0.7976,
+          "covers": [
+            "APIRouter.include_router"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/applications.py:1563-1598",
+          "score": 0.7575,
+          "covers": [
+            "FastAPI.include_router"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:3451-3486",
+          "score": 0.757,
+          "covers": [
+            "APIRouter.include_router"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:3045-3053",
+          "score": 0.7543,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/applications.py:1779-1792",
+          "score": 0.745,
+          "covers": [
+            "FastAPI.include_router"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/routing.py:2562-2600",
+          "score": 0.7372,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/routing.py:2944-2981",
+          "score": 0.726,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:1919-1922",
+          "score": 0.7223,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:1003-1032",
+          "score": 0.7168,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:2772-2793",
+          "score": 0.7158,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "I08",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.14285714285714285,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.2,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.2857142857142857,
+        "entity.ndcg@3": 0.7653606369886217,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 0.6,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.6,
+        "entity.recall@5": 0.42857142857142855,
+        "entity.ndcg@5": 0.7183368720136839,
+        "file.hit@5": 1.0,
+        "file.precision@5": 1.0,
+        "file.recall@5": 0.6,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.5,
+        "entity.recall@10": 0.5714285714285714,
+        "entity.ndcg@10": 0.6902573036544697,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.9,
+        "file.recall@10": 0.8
+      },
+      "expected": [
+        "fastapi/param_functions.py:2522-2610 Security (primary)",
+        "fastapi/params.py:822-824 Security (primary)",
+        "fastapi/security/oauth2.py:653-665 SecurityScopes (primary)",
+        "fastapi/dependencies/utils.py:338-424 get_dependant (supporting)",
+        "fastapi/dependencies/utils.py:427-448 add_non_field_param_to_dependency (supporting)",
+        "fastapi/dependencies/utils.py:690-870 solve_dependencies (supporting)",
+        "fastapi/dependencies/models.py:76-84 _get_oauth_scopes (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/param_functions.py:2522-2562",
+          "score": 0.8572,
+          "covers": [
+            "Security"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/security/oauth2.py:653-664",
+          "score": 0.8567,
+          "covers": [
+            "SecurityScopes"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/dependencies/models.py:104-125",
+          "score": 0.8337,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/security/oauth2.py:666-693",
+          "score": 0.8028,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/dependencies/models.py:76-84",
+          "score": 0.8009,
+          "covers": [
+            "_get_oauth_scopes"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/openapi/utils.py:132-156",
+          "score": 0.7979,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/dependencies/utils.py:395-424",
+          "score": 0.7876,
+          "covers": [
+            "get_dependant"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/dependencies/utils.py:170-194",
+          "score": 0.7798,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/dependencies/utils.py:338-362",
+          "score": 0.7746,
+          "covers": [
+            "get_dependant"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/dependencies/models.py:87-101",
+          "score": 0.7739,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "I09",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": null,
+        "file.mrr": 1.0,
+        "entity.hit@1": null,
+        "entity.precision@1": null,
+        "entity.recall@1": null,
+        "entity.ndcg@1": null,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.25,
+        "entity.hit@3": null,
+        "entity.precision@3": null,
+        "entity.recall@3": null,
+        "entity.ndcg@3": null,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 0.75,
+        "entity.hit@5": null,
+        "entity.precision@5": null,
+        "entity.recall@5": null,
+        "entity.ndcg@5": null,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.8,
+        "file.recall@5": 1.0,
+        "entity.hit@10": null,
+        "entity.precision@10": null,
+        "entity.recall@10": null,
+        "entity.ndcg@10": null,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.4,
+        "file.recall@10": 1.0
+      },
+      "expected": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/exception_handlers.py:1-8",
+          "score": 0.8179,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/openapi/docs.py:1-6",
+          "score": 0.7969,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:68-117",
+          "score": 0.7717,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/openapi/utils.py:1-47",
+          "score": 0.7598,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/applications.py:1-42",
+          "score": 0.7584,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/encoders.py:356-366",
+          "score": 0.7523,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/__init__.py:1-25",
+          "score": 0.75,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/params.py:1-18",
+          "score": 0.7494,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/encoders.py:129-180",
+          "score": 0.7399,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/responses.py:1-13",
+          "score": 0.7396,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "I10",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.2,
+        "entity.ndcg@1": 0.5,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.3333333333333333,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.4,
+        "entity.ndcg@3": 0.38268031849431083,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 0.6666666666666666,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.4,
+        "entity.ndcg@5": 0.3210877911744764,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.8,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 0.4,
+        "entity.ndcg@10": 0.3210877911744764,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.5,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/dependencies/utils.py:427-448 add_non_field_param_to_dependency (primary)",
+        "fastapi/routing.py:395-410 _build_response_args (primary)",
+        "fastapi/background.py:64-67 BackgroundTasks.__call__ (primary)",
+        "fastapi/dependencies/utils.py:690-870 solve_dependencies (supporting)",
+        "fastapi/background.py:12-40 BackgroundTasks (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/dependencies/utils.py:854-870",
+          "score": 0.7386,
+          "covers": [
+            "solve_dependencies"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/background.py:12-39",
+          "score": 0.7302,
+          "covers": [
+            "BackgroundTasks"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/background.py:41-62",
+          "score": 0.7225,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/applications.py:4155-4194",
+          "score": 0.7014,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/routing.py:6614-6657",
+          "score": 0.7008,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/applications.py:4305-4348",
+          "score": 0.7008,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/applications.py:1901-1944",
+          "score": 0.7008,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/applications.py:2300-2343",
+          "score": 0.7008,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/routing.py:4176-4219",
+          "score": 0.7008,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/applications.py:2704-2747",
+          "score": 0.7008,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "I11",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.125,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.5,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.25,
+        "entity.ndcg@3": 0.617319681505689,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.6666666666666666,
+        "file.recall@3": 0.5,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.25,
+        "entity.ndcg@5": 0.5179618689643684,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.4,
+        "file.recall@5": 0.5,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 0.25,
+        "entity.ndcg@10": 0.4324061914729798,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.2,
+        "file.recall@10": 0.5
+      },
+      "expected": [
+        "fastapi/openapi/utils.py:303-532 get_openapi_path (primary)",
+        "fastapi/openapi/utils.py:99-129 _get_openapi_dependency_data (primary)",
+        "fastapi/openapi/utils.py:132-156 _get_openapi_security_definitions (primary)",
+        "fastapi/openapi/utils.py:159-220 _get_openapi_operation_parameters (supporting)",
+        "fastapi/openapi/utils.py:223-255 get_openapi_operation_request_body (supporting)",
+        "fastapi/openapi/utils.py:279-300 get_openapi_operation_metadata (supporting)",
+        "fastapi/dependencies/models.py:128-132 _is_security_scheme (supporting)",
+        "fastapi/dependencies/models.py:135-139 _get_security_scheme (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/openapi/utils.py:303-322",
+          "score": 0.8306,
+          "covers": [
+            "get_openapi_path"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/openapi/utils.py:279-300",
+          "score": 0.7754,
+          "covers": [
+            "get_openapi_operation_metadata"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/applications.py:1698-1736",
+          "score": 0.7718,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/applications.py:690-724",
+          "score": 0.758,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/applications.py:2477-2514",
+          "score": 0.7555,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/applications.py:3684-3721",
+          "score": 0.7555,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/applications.py:4083-4120",
+          "score": 0.7555,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/applications.py:2881-2918",
+          "score": 0.7555,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:2078-2115",
+          "score": 0.7555,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/applications.py:3285-3322",
+          "score": 0.7555,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "I12",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 0.5,
+        "file.mrr": 1.0,
+        "entity.hit@1": 0.0,
+        "entity.precision@1": 0.0,
+        "entity.recall@1": 0.0,
+        "entity.ndcg@1": 0.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 0.2,
+        "entity.ndcg@3": 0.2960819109658652,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.6666666666666666,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.2,
+        "entity.recall@5": 0.2,
+        "entity.ndcg@5": 0.24842742676916893,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.4,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.1,
+        "entity.recall@10": 0.2,
+        "entity.ndcg@10": 0.24842742676916893,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.2,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/dependencies/utils.py:1020-1049 request_params_to_args (primary)",
+        "fastapi/dependencies/utils.py:894-922 _get_multidict_value (primary)",
+        "fastapi/dependencies/utils.py:873-882 _validate_value_with_model_field (primary)",
+        "fastapi/dependencies/utils.py:949-1017 _request_param_model_to_args (supporting)",
+        "fastapi/dependencies/utils.py:1522-1554 _get_param_aliases (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/dependencies/utils.py:820-853",
+          "score": 0.7947,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/dependencies/utils.py:1020-1049",
+          "score": 0.7392,
+          "covers": [
+            "request_params_to_args"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/param_functions.py:1066-1117",
+          "score": 0.7346,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/openapi/models.py:219-223",
+          "score": 0.7275,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/openapi/utils.py:516-532",
+          "score": 0.7266,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/params.py:21-25",
+          "score": 0.7258,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/param_functions.py:506-550",
+          "score": 0.7224,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/openapi/docs.py:171-194",
+          "score": 0.7216,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/param_functions.py:734-785",
+          "score": 0.7188,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/openapi/utils.py:49-85",
+          "score": 0.7186,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "I13",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 0.3333333333333333,
+        "file.mrr": 0.5,
+        "entity.hit@1": 0.0,
+        "entity.precision@1": 0.0,
+        "entity.recall@1": 0.0,
+        "entity.ndcg@1": 0.0,
+        "file.hit@1": 0.0,
+        "file.precision@1": 0.0,
+        "file.recall@1": 0.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 0.25,
+        "entity.ndcg@3": 0.26582598262939583,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.6666666666666666,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.5,
+        "entity.ndcg@5": 0.4439683015704129,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.6,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 0.5,
+        "entity.ndcg@10": 0.4439683015704129,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.3,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/dependencies/utils.py:1245-1318 request_body_to_args (primary)",
+        "fastapi/dependencies/utils.py:1188-1209 _extract_form_body (primary)",
+        "fastapi/dependencies/utils.py:1130-1158 _should_embed_body_fields (supporting)",
+        "fastapi/dependencies/utils.py:127-150 ensure_multipart_is_installed (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/param_functions.py:1386-1434",
+          "score": 0.8014,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/dependencies/utils.py:1425-1449",
+          "score": 0.7802,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/dependencies/utils.py:1188-1209",
+          "score": 0.7744,
+          "covers": [
+            "_extract_form_body"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/dependencies/utils.py:1245-1276",
+          "score": 0.7551,
+          "covers": [
+            "request_body_to_args"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/routing.py:477-506",
+          "score": 0.7364,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/param_functions.py:1694-1728",
+          "score": 0.7305,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/param_functions.py:1731-1781",
+          "score": 0.7171,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/openapi/models.py:265-268",
+          "score": 0.7116,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:2597-2632",
+          "score": 0.7115,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:4477-4512",
+          "score": 0.7115,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "I14",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "metrics": {
+        "entity.mrr": 0.3333333333333333,
+        "file.mrr": 1.0,
+        "entity.hit@1": 0.0,
+        "entity.precision@1": 0.0,
+        "entity.recall@1": 0.0,
+        "entity.ndcg@1": 0.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.3333333333333333,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 0.125,
+        "entity.ndcg@3": 0.13291299131469791,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 0.6666666666666666,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.2,
+        "entity.recall@5": 0.125,
+        "entity.ndcg@5": 0.10918487464734661,
+        "file.hit@5": 1.0,
+        "file.precision@5": 1.0,
+        "file.recall@5": 0.6666666666666666,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.1,
+        "entity.recall@10": 0.125,
+        "entity.ndcg@10": 0.08953522546122737,
+        "file.hit@10": 1.0,
+        "file.precision@10": 1.0,
+        "file.recall@10": 0.6666666666666666
+      },
+      "expected": [
+        "fastapi/_body_limit.py:53-58 wrap_app_with_body_limit (primary)",
+        "fastapi/_body_limit.py:78-101 AppBodyLimitMiddleware.__call__ (primary)",
+        "fastapi/_body_limit.py:32-36 get_body_size_limit (supporting)",
+        "fastapi/_body_limit.py:21-29 validate_max_body_size (supporting)",
+        "fastapi/_body_limit.py:39-50 get_body_limit_error (supporting)",
+        "fastapi/applications.py:1059-1111 FastAPI.build_middleware_stack (supporting)",
+        "fastapi/routing.py:3151-3263 APIRouter.add_api_route (supporting)",
+        "fastapi/routing.py:1258-1326 APIRoute.__init__ (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/applications.py:1737-1778",
+          "score": 0.8219,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/applications.py:870-905",
+          "score": 0.8064,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:3183-3216",
+          "score": 0.8063,
+          "covers": [
+            "APIRouter.add_api_route"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/applications.py:2117-2149",
+          "score": 0.793,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/routing.py:3989-4021",
+          "score": 0.793,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/applications.py:2920-2952",
+          "score": 0.793,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/applications.py:2516-2548",
+          "score": 0.793,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/applications.py:3324-3356",
+          "score": 0.793,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/routing.py:6830-6862",
+          "score": 0.793,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:4800-4832",
+          "score": 0.793,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "I15",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.125,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.25,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 1.0,
+        "entity.recall@3": 0.25,
+        "entity.ndcg@3": 0.7653606369886217,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 0.25,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 1.0,
+        "entity.recall@5": 0.5,
+        "entity.ndcg@5": 0.8031259222101081,
+        "file.hit@5": 1.0,
+        "file.precision@5": 1.0,
+        "file.recall@5": 0.5,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.7,
+        "entity.recall@10": 0.75,
+        "entity.ndcg@10": 0.8385818702862623,
+        "file.hit@10": 1.0,
+        "file.precision@10": 1.0,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/routing.py:831-875 get_websocket_app (primary)",
+        "fastapi/routing.py:878-878 APIWebSocketRoute (supporting)",
+        "fastapi/routing.py:879-908 APIWebSocketRoute.__init__ (primary)",
+        "fastapi/exception_handlers.py:29-34 websocket_request_validation_exception_handler (primary)",
+        "fastapi/routing.py:3353-3373 APIRouter.add_api_websocket_route (supporting)",
+        "fastapi/routing.py:3375-3440 APIRouter.websocket (supporting)",
+        "fastapi/applications.py:1498-1561 FastAPI.websocket (supporting)",
+        "fastapi/exceptions.py:224-224 WebSocketRequestValidationError (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/routing.py:879-908",
+          "score": 0.7638,
+          "covers": [
+            "APIWebSocketRoute.__init__"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/routing.py:831-862",
+          "score": 0.7617,
+          "covers": [
+            "get_websocket_app"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:863-875",
+          "score": 0.7589,
+          "covers": [
+            "get_websocket_app"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:3375-3406",
+          "score": 0.7495,
+          "covers": [
+            "APIRouter.websocket"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/applications.py:1498-1529",
+          "score": 0.7489,
+          "covers": [
+            "FastAPI.websocket"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/routing.py:3353-3373",
+          "score": 0.7409,
+          "covers": [
+            "APIRouter.add_api_websocket_route"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/exception_handlers.py:29-34",
+          "score": 0.7348,
+          "covers": [
+            "websocket_request_validation_exception_handler"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/applications.py:1483-1496",
+          "score": 0.7325,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/routing.py:184-207",
+          "score": 0.7249,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/exceptions.py:128-154",
+          "score": 0.7162,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "I16",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.2,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.5,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.2,
+        "entity.ndcg@3": 0.5316519652587917,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.6666666666666666,
+        "file.recall@3": 0.5,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.6,
+        "entity.recall@5": 0.4,
+        "entity.ndcg@5": 0.5307862306029746,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.6,
+        "file.recall@5": 0.5,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.4,
+        "entity.recall@10": 0.6,
+        "entity.ndcg@10": 0.5996742166579555,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.6,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/applications.py:1059-1111 FastAPI.build_middleware_stack (primary)",
+        "fastapi/middleware/asyncexitstack.py:8-8 AsyncExitStackMiddleware (supporting)",
+        "fastapi/middleware/asyncexitstack.py:15-18 AsyncExitStackMiddleware.__call__ (primary)",
+        "fastapi/applications.py:5039-5083 FastAPI.middleware (supporting)",
+        "fastapi/applications.py:5085-5130 FastAPI.exception_handler (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/applications.py:1059-1090",
+          "score": 0.8616,
+          "covers": [
+            "FastAPI.build_middleware_stack"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/applications.py:1091-1111",
+          "score": 0.773,
+          "covers": [
+            "FastAPI.build_middleware_stack"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:2392-2415",
+          "score": 0.7519,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/applications.py:5039-5083",
+          "score": 0.7519,
+          "covers": [
+            "FastAPI.middleware"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/routing.py:140-171",
+          "score": 0.742,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/applications.py:43-51",
+          "score": 0.7414,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/dependencies/utils.py:656-678",
+          "score": 0.7331,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/applications.py:5085-5130",
+          "score": 0.7224,
+          "covers": [
+            "FastAPI.exception_handler"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/middleware/asyncexitstack.py:9-13",
+          "score": 0.7221,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:2375-2391",
+          "score": 0.7177,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "I17",
+      "category": "intermediate",
+      "difficulty": "hard",
+      "metrics": {
+        "entity.mrr": 0.1111111111111111,
+        "file.mrr": 0.5,
+        "entity.hit@1": 0.0,
+        "entity.precision@1": 0.0,
+        "entity.recall@1": 0.0,
+        "entity.ndcg@1": 0.0,
+        "file.hit@1": 0.0,
+        "file.precision@1": 0.0,
+        "file.recall@1": 0.0,
+        "entity.hit@3": 0.0,
+        "entity.precision@3": 0.0,
+        "entity.recall@3": 0.0,
+        "entity.ndcg@3": 0.0,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.6666666666666666,
+        "file.recall@3": 0.3333333333333333,
+        "entity.hit@5": 0.0,
+        "entity.precision@5": 0.0,
+        "entity.recall@5": 0.0,
+        "entity.ndcg@5": 0.0,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.6,
+        "file.recall@5": 0.3333333333333333,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.1,
+        "entity.recall@10": 0.25,
+        "entity.ndcg@10": 0.1283016226110155,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.5,
+        "file.recall@10": 0.3333333333333333
+      },
+      "expected": [
+        "fastapi/routing.py:1054-1219 _populate_api_route_state (primary)",
+        "fastapi/dependencies/utils.py:306-315 get_typed_return_annotation (primary)",
+        "fastapi/utils.py:58-77 create_model_field (primary)",
+        "fastapi/routing.py:336-376 serialize_response (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/applications.py:3799-3834",
+          "score": 0.7385,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/routing.py:5691-5726",
+          "score": 0.7385,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:6507-6542",
+          "score": 0.7356,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/applications.py:4602-4637",
+          "score": 0.7356,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/routing.py:5288-5323",
+          "score": 0.735,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/applications.py:3400-3435",
+          "score": 0.735,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/routing.py:4069-4104",
+          "score": 0.7301,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/applications.py:2193-2228",
+          "score": 0.7301,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/routing.py:1090-1117",
+          "score": 0.7286,
+          "covers": [
+            "_populate_api_route_state"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/applications.py:1794-1829",
+          "score": 0.7274,
+          "covers": [],
+          "file_relevant": false
+        }
+      ]
+    },
+    {
+      "id": "I18",
+      "category": "intermediate",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.16666666666666666,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.5,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.3333333333333333,
+        "entity.ndcg@3": 0.617319681505689,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.6666666666666666,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.3333333333333333,
+        "entity.ndcg@5": 0.5179618689643684,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.6,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.3,
+        "entity.recall@10": 0.5,
+        "entity.ndcg@10": 0.5495509430702439,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.6,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/_form_limits.py:8-20 _FormLimits (primary)",
+        "fastapi/_form_limits.py:26-27 _validate_form_limits (primary)",
+        "fastapi/routing.py:959-963 _resolve_form_limits (primary)",
+        "fastapi/routing.py:966-971 _apply_router_form_limits (supporting)",
+        "fastapi/routing.py:1258-1326 APIRoute.__init__ (supporting)",
+        "fastapi/routing.py:1407-1455 _RouterIncludeContext.for_include (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/_form_limits.py:8-20",
+          "score": 0.8105,
+          "covers": [
+            "_FormLimits"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/routing.py:966-971",
+          "score": 0.8067,
+          "covers": [
+            "_apply_router_form_limits"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/applications.py:1433-1449",
+          "score": 0.8037,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:3183-3216",
+          "score": 0.7916,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/applications.py:1737-1778",
+          "score": 0.7878,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/routing.py:1290-1323",
+          "score": 0.7818,
+          "covers": [
+            "APIRoute.__init__"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/routing.py:3301-3318",
+          "score": 0.772,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/applications.py:4195-4196",
+          "score": 0.7709,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:1271-1288",
+          "score": 0.7708,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:3562-3586",
+          "score": 0.765,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "A01",
+      "category": "advanced",
+      "difficulty": "hard",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.1111111111111111,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.3333333333333333,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.2222222222222222,
+        "entity.ndcg@3": 0.5865984075284455,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 0.3333333333333333,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.2222222222222222,
+        "entity.ndcg@5": 0.4239502565920201,
+        "file.hit@5": 1.0,
+        "file.precision@5": 1.0,
+        "file.recall@5": 0.3333333333333333,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.4,
+        "entity.recall@10": 0.4444444444444444,
+        "entity.ndcg@10": 0.47079642484660883,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.8,
+        "file.recall@10": 0.3333333333333333
+      },
+      "expected": [
+        "fastapi/applications.py:1203-1233 FastAPI.__call__ (primary)",
+        "fastapi/applications.py:1059-1111 FastAPI.build_middleware_stack (primary)",
+        "fastapi/routing.py:2944-3043 APIRouter.app (primary)",
+        "fastapi/routing.py:1365-1381 APIRoute.handle (primary)",
+        "fastapi/routing.py:142-181 request_response (primary)",
+        "fastapi/routing.py:1355-1363 APIRoute.matches (supporting)",
+        "fastapi/routing.py:1328-1353 APIRoute.get_route_handler (supporting)",
+        "fastapi/routing.py:379-392 run_endpoint_function (supporting)",
+        "fastapi/dependencies/utils.py:690-870 solve_dependencies (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/routing.py:140-171",
+          "score": 0.7476,
+          "covers": [
+            "request_response"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/routing.py:1713-1715",
+          "score": 0.7403,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:379-392",
+          "score": 0.739,
+          "covers": [
+            "run_endpoint_function"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:184-207",
+          "score": 0.7346,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/routing.py:2517-2560",
+          "score": 0.726,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/telemetry/_api.py:208-244",
+          "score": 0.7104,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/routing.py:6863-6885",
+          "score": 0.7101,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/telemetry/_api.py:247-251",
+          "score": 0.7089,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/routing.py:1365-1381",
+          "score": 0.7058,
+          "covers": [
+            "APIRoute.handle"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:1328-1351",
+          "score": 0.7035,
+          "covers": [
+            "APIRoute.get_route_handler"
+          ],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "category": "advanced",
+      "difficulty": "hard",
+      "metrics": {
+        "entity.mrr": 0.16666666666666666,
+        "file.mrr": 1.0,
+        "entity.hit@1": 0.0,
+        "entity.precision@1": 0.0,
+        "entity.recall@1": 0.0,
+        "entity.ndcg@1": 0.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.3333333333333333,
+        "entity.hit@3": 0.0,
+        "entity.precision@3": 0.0,
+        "entity.recall@3": 0.0,
+        "entity.ndcg@3": 0.0,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 0.3333333333333333,
+        "entity.hit@5": 0.0,
+        "entity.precision@5": 0.0,
+        "entity.recall@5": 0.0,
+        "entity.ndcg@5": 0.0,
+        "file.hit@5": 1.0,
+        "file.precision@5": 1.0,
+        "file.recall@5": 0.6666666666666666,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.1,
+        "entity.recall@10": 0.1111111111111111,
+        "entity.ndcg@10": 0.055784419688665536,
+        "file.hit@10": 1.0,
+        "file.precision@10": 1.0,
+        "file.recall@10": 0.6666666666666666
+      },
+      "expected": [
+        "fastapi/applications.py:1794-2191 FastAPI.get (supporting)",
+        "fastapi/routing.py:3666-4067 APIRouter.get (supporting)",
+        "fastapi/routing.py:3265-3351 APIRouter.api_route (primary)",
+        "fastapi/routing.py:3151-3263 APIRouter.add_api_route (primary)",
+        "fastapi/routing.py:1258-1326 APIRoute.__init__ (primary)",
+        "fastapi/routing.py:1054-1219 _populate_api_route_state (supporting)",
+        "fastapi/routing.py:932-946 _build_dependant_with_parameterless_dependencies (supporting)",
+        "fastapi/dependencies/utils.py:338-424 get_dependant (supporting)",
+        "fastapi/routing.py:2795-2796 APIRouter._mark_routes_changed (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/routing.py:3132-3149",
+          "score": 0.7759,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/routing.py:2944-2981",
+          "score": 0.7367,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:1328-1351",
+          "score": 0.7346,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:3045-3053",
+          "score": 0.7295,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/applications.py:1450-1481",
+          "score": 0.7273,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/routing.py:1054-1089",
+          "score": 0.7236,
+          "covers": [
+            "_populate_api_route_state"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/routing.py:1365-1381",
+          "score": 0.7213,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:1546-1575",
+          "score": 0.7212,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/routing.py:1678-1681",
+          "score": 0.7208,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:1998-2006",
+          "score": 0.7186,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "category": "advanced",
+      "difficulty": "hard",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.16666666666666666,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.2,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 0.16666666666666666,
+        "entity.ndcg@3": 0.46927872602275644,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 0.4,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.2,
+        "entity.recall@5": 0.16666666666666666,
+        "entity.ndcg@5": 0.3937481555797838,
+        "file.hit@5": 1.0,
+        "file.precision@5": 1.0,
+        "file.recall@5": 0.6,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.1,
+        "entity.recall@10": 0.16666666666666666,
+        "entity.ndcg@10": 0.36794492785807026,
+        "file.hit@10": 1.0,
+        "file.precision@10": 1.0,
+        "file.recall@10": 0.6
+      },
+      "expected": [
+        "fastapi/dependencies/utils.py:690-870 solve_dependencies (primary)",
+        "fastapi/exceptions.py:213-221 RequestValidationError.__init__ (primary)",
+        "fastapi/exception_handlers.py:20-26 request_validation_exception_handler (primary)",
+        "fastapi/dependencies/utils.py:1020-1049 request_params_to_args (supporting)",
+        "fastapi/dependencies/utils.py:1245-1318 request_body_to_args (supporting)",
+        "fastapi/applications.py:1059-1111 FastAPI.build_middleware_stack (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/exception_handlers.py:20-26",
+          "score": 0.7548,
+          "covers": [
+            "request_validation_exception_handler"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/routing.py:805-828",
+          "score": 0.7166,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:5324-5356",
+          "score": 0.6934,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/applications.py:1830-1862",
+          "score": 0.6934,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/routing.py:6135-6167",
+          "score": 0.6934,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/routing.py:3702-3734",
+          "score": 0.6934,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/routing.py:4513-4545",
+          "score": 0.6934,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:5727-5759",
+          "score": 0.6934,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:4638-4670",
+          "score": 0.6934,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/applications.py:2633-2665",
+          "score": 0.6934,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "category": "advanced",
+      "difficulty": "hard",
+      "metrics": {
+        "entity.mrr": 0.2,
+        "file.mrr": 0.25,
+        "entity.hit@1": 0.0,
+        "entity.precision@1": 0.0,
+        "entity.recall@1": 0.0,
+        "entity.ndcg@1": 0.0,
+        "file.hit@1": 0.0,
+        "file.precision@1": 0.0,
+        "file.recall@1": 0.0,
+        "entity.hit@3": 0.0,
+        "entity.precision@3": 0.0,
+        "entity.recall@3": 0.0,
+        "entity.ndcg@3": 0.0,
+        "file.hit@3": 0.0,
+        "file.precision@3": 0.0,
+        "file.recall@3": 0.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.2,
+        "entity.recall@5": 0.2,
+        "entity.ndcg@5": 0.16895390105951028,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.4,
+        "file.recall@5": 0.6666666666666666,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.1,
+        "entity.recall@10": 0.2,
+        "entity.ndcg@10": 0.16895390105951028,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.4,
+        "file.recall@10": 0.6666666666666666
+      },
+      "expected": [
+        "fastapi/dependencies/utils.py:690-870 solve_dependencies (primary)",
+        "fastapi/routing.py:1328-1353 APIRoute.get_route_handler (primary)",
+        "fastapi/routing.py:3151-3263 APIRouter.add_api_route (supporting)",
+        "fastapi/dependencies/utils.py:338-424 get_dependant (supporting)",
+        "fastapi/dependencies/models.py:76-84 _get_oauth_scopes (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/param_functions.py:2391-2429",
+          "score": 0.7652,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/applications.py:969-1002",
+          "score": 0.7642,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/params.py:791-802",
+          "score": 0.7306,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/routing.py:140-171",
+          "score": 0.7305,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/dependencies/utils.py:690-723",
+          "score": 0.7278,
+          "covers": [
+            "solve_dependencies"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/param_functions.py:2430-2455",
+          "score": 0.7273,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/param_functions.py:2563-2605",
+          "score": 0.7215,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:2263-2280",
+          "score": 0.7192,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:351-392",
+          "score": 0.7181,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:2375-2391",
+          "score": 0.7079,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "category": "advanced",
+      "difficulty": "hard",
+      "metrics": {
+        "entity.mrr": 0.5,
+        "file.mrr": 1.0,
+        "entity.hit@1": 0.0,
+        "entity.precision@1": 0.0,
+        "entity.recall@1": 0.0,
+        "entity.ndcg@1": 0.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.25,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.25,
+        "entity.ndcg@3": 0.41340159247155434,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 0.5,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.8,
+        "entity.recall@5": 0.375,
+        "entity.ndcg@5": 0.4299813935652734,
+        "file.hit@5": 1.0,
+        "file.precision@5": 1.0,
+        "file.recall@5": 0.5,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.6,
+        "entity.recall@10": 0.5,
+        "entity.ndcg@10": 0.41307759244768355,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.9,
+        "file.recall@10": 0.75
+      },
+      "expected": [
+        "fastapi/param_functions.py:2391-2519 Depends (supporting)",
+        "fastapi/params.py:791-803 Depends (primary)",
+        "fastapi/dependencies/utils.py:458-620 analyze_param (primary)",
+        "fastapi/dependencies/utils.py:338-424 get_dependant (primary)",
+        "fastapi/dependencies/models.py:35-56 Dependant (primary)",
+        "fastapi/dependencies/utils.py:690-870 solve_dependencies (primary)",
+        "fastapi/dependencies/utils.py:164-167 _resolve_depends (supporting)",
+        "fastapi/dependencies/utils.py:681-687 SolvedDependency (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/dependencies/utils.py:170-194",
+          "score": 0.723,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/dependencies/utils.py:363-394",
+          "score": 0.7145,
+          "covers": [
+            "get_dependant"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/param_functions.py:2391-2429",
+          "score": 0.7038,
+          "covers": [
+            "Depends"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/param_functions.py:2485-2519",
+          "score": 0.7008,
+          "covers": [
+            "Depends"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/dependencies/utils.py:494-520",
+          "score": 0.6959,
+          "covers": [
+            "analyze_param"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/applications.py:351-392",
+          "score": 0.694,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/dependencies/utils.py:338-362",
+          "score": 0.6936,
+          "covers": [
+            "get_dependant"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/dependencies/utils.py:164-167",
+          "score": 0.6879,
+          "covers": [
+            "_resolve_depends"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/dependencies/models.py:1-19",
+          "score": 0.681,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/dependencies/utils.py:280-294",
+          "score": 0.6805,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "category": "advanced",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.1111111111111111,
+        "entity.ndcg@1": 0.5,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.5,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 1.0,
+        "entity.recall@3": 0.3333333333333333,
+        "entity.ndcg@3": 0.7653606369886217,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.8,
+        "entity.recall@5": 0.4444444444444444,
+        "entity.ndcg@5": 0.7944981616784152,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.8,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.6,
+        "entity.recall@10": 0.4444444444444444,
+        "entity.ndcg@10": 0.6319963958410381,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.7,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/dependencies/utils.py:338-424 get_dependant (supporting)",
+        "fastapi/dependencies/utils.py:170-194 get_parameterless_sub_dependant (primary)",
+        "fastapi/dependencies/utils.py:690-870 solve_dependencies (primary)",
+        "fastapi/routing.py:932-946 _build_dependant_with_parameterless_dependencies (primary)",
+        "fastapi/routing.py:1054-1219 _populate_api_route_state (supporting)",
+        "fastapi/routing.py:879-908 APIWebSocketRoute.__init__ (supporting)",
+        "fastapi/routing.py:2263-2280 _FrontendRouteGroup.__init__ (supporting)",
+        "fastapi/routing.py:1614-1637 _EffectiveRouteContext.from_frontend_route_group (supporting)",
+        "fastapi/routing.py:2759-2770 APIRouter._iter_dependency_roots (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/dependencies/utils.py:338-362",
+          "score": 0.7446,
+          "covers": [
+            "get_dependant"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/dependencies/utils.py:170-194",
+          "score": 0.7393,
+          "covers": [
+            "get_parameterless_sub_dependant"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:932-946",
+          "score": 0.7323,
+          "covers": [
+            "_build_dependant_with_parameterless_dependencies"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/dependencies/models.py:240-245",
+          "score": 0.7098,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/dependencies/utils.py:754-786",
+          "score": 0.6909,
+          "covers": [
+            "solve_dependencies"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/dependencies/models.py:104-125",
+          "score": 0.6901,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/dependencies/models.py:87-101",
+          "score": 0.6852,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:379-392",
+          "score": 0.6825,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/dependencies/utils.py:395-424",
+          "score": 0.6794,
+          "covers": [
+            "get_dependant"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/dependencies/utils.py:787-819",
+          "score": 0.6785,
+          "covers": [
+            "solve_dependencies"
+          ],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "category": "advanced",
+      "difficulty": "hard",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.2,
+        "entity.ndcg@1": 0.5,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.5,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.2,
+        "entity.ndcg@3": 0.23463936301137822,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.2,
+        "entity.ndcg@5": 0.18148604814387062,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.8,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.4,
+        "entity.recall@10": 0.4,
+        "entity.ndcg@10": 0.3107793175612291,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.8,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/routing.py:445-826 get_request_handler.app (primary)",
+        "fastapi/routing.py:836-873 get_websocket_app.app (primary)",
+        "fastapi/routing.py:2772-2793 APIRouter._lifespan_dependencies (primary)",
+        "fastapi/routing.py:2378-2415 _FrontendRouteGroup._solve_dependencies (primary)",
+        "fastapi/dependencies/utils.py:690-870 solve_dependencies (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/dependencies/utils.py:787-819",
+          "score": 0.7432,
+          "covers": [
+            "solve_dependencies"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/routing.py:2355-2370",
+          "score": 0.7375,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/dependencies/utils.py:690-723",
+          "score": 0.7312,
+          "covers": [
+            "solve_dependencies"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/applications.py:351-392",
+          "score": 0.7247,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/dependencies/utils.py:639-654",
+          "score": 0.716,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/routing.py:2375-2391",
+          "score": 0.7099,
+          "covers": [
+            "_FrontendRouteGroup._solve_dependencies"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/dependencies/utils.py:754-786",
+          "score": 0.7025,
+          "covers": [
+            "solve_dependencies"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:3217-3248",
+          "score": 0.7023,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/param_functions.py:2430-2455",
+          "score": 0.6969,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:932-946",
+          "score": 0.6927,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "category": "advanced",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.125,
+        "entity.ndcg@1": 0.5,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.25,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.25,
+        "entity.ndcg@3": 0.38268031849431083,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 0.5,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.6,
+        "entity.recall@5": 0.375,
+        "entity.ndcg@5": 0.40777831251641367,
+        "file.hit@5": 1.0,
+        "file.precision@5": 1.0,
+        "file.recall@5": 0.75,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.6,
+        "entity.recall@10": 0.5,
+        "entity.ndcg@10": 0.4294562634181552,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.9,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/params.py:791-803 Depends (primary)",
+        "fastapi/params.py:804-819 Depends.__post_init__ (primary)",
+        "fastapi/dependencies/models.py:35-56 Dependant (primary)",
+        "fastapi/dependencies/utils.py:338-424 get_dependant (primary)",
+        "fastapi/dependencies/utils.py:170-194 get_parameterless_sub_dependant (primary)",
+        "fastapi/dependencies/utils.py:690-870 solve_dependencies (primary)",
+        "fastapi/param_functions.py:2391-2519 Depends (supporting)",
+        "fastapi/param_functions.py:2522-2610 Security (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/param_functions.py:2563-2605",
+          "score": 0.7855,
+          "covers": [
+            "Security"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/param_functions.py:2391-2429",
+          "score": 0.7739,
+          "covers": [
+            "Depends"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/dependencies/models.py:104-125",
+          "score": 0.7325,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/dependencies/models.py:87-101",
+          "score": 0.7313,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/dependencies/utils.py:724-753",
+          "score": 0.7254,
+          "covers": [
+            "solve_dependencies"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/params.py:791-802",
+          "score": 0.7136,
+          "covers": [
+            "Depends"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/param_functions.py:2485-2519",
+          "score": 0.7048,
+          "covers": [
+            "Depends"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/exceptions.py:167-171",
+          "score": 0.6986,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/dependencies/utils.py:164-167",
+          "score": 0.6983,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/dependencies/utils.py:754-786",
+          "score": 0.6978,
+          "covers": [
+            "solve_dependencies"
+          ],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "category": "advanced",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.14285714285714285,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.3333333333333333,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.2857142857142857,
+        "entity.ndcg@3": 0.7039180890341347,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.6,
+        "entity.recall@5": 0.42857142857142855,
+        "entity.ndcg@5": 0.6667835230344069,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.8,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.3,
+        "entity.recall@10": 0.42857142857142855,
+        "entity.ndcg@10": 0.5870851550735605,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.8,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/utils.py:95-100 generate_unique_id (primary)",
+        "fastapi/routing.py:1054-1219 _populate_api_route_state (primary)",
+        "fastapi/openapi/utils.py:279-300 get_openapi_operation_metadata (primary)",
+        "fastapi/routing.py:3151-3263 APIRouter.add_api_route (supporting)",
+        "fastapi/routing.py:2445-2757 APIRouter.__init__ (supporting)",
+        "fastapi/routing.py:1407-1455 _RouterIncludeContext.for_include (supporting)",
+        "fastapi/utils.py:121-136 get_value_or_default (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/utils.py:95-100",
+          "score": 0.8364,
+          "covers": [
+            "generate_unique_id"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/openapi/utils.py:258-270",
+          "score": 0.8098,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/routing.py:1118-1134",
+          "score": 0.7875,
+          "covers": [
+            "_populate_api_route_state"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/applications.py:1698-1736",
+          "score": 0.7654,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/routing.py:2638-2668",
+          "score": 0.7553,
+          "covers": [
+            "APIRouter.__init__"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/routing.py:3523-3561",
+          "score": 0.7479,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/utils.py:80-92",
+          "score": 0.7471,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:5283-5286",
+          "score": 0.7427,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:2592-2595",
+          "score": 0.7427,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/routing.py:5686-5689",
+          "score": 0.7427,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "category": "advanced",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.16666666666666666,
+        "entity.ndcg@1": 0.5,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.3333333333333333,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 0.16666666666666666,
+        "entity.ndcg@3": 0.23463936301137822,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 0.6666666666666666,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.3333333333333333,
+        "entity.ndcg@5": 0.281663127986316,
+        "file.hit@5": 1.0,
+        "file.precision@5": 1.0,
+        "file.recall@5": 0.6666666666666666,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.3,
+        "entity.recall@10": 0.5,
+        "entity.ndcg@10": 0.3792787928049534,
+        "file.hit@10": 1.0,
+        "file.precision@10": 1.0,
+        "file.recall@10": 0.6666666666666666
+      },
+      "expected": [
+        "fastapi/security/http.py:305-320 HTTPBearer.__call__ (primary)",
+        "fastapi/security/oauth2.py:536-544 OAuth2PasswordBearer.__call__ (primary)",
+        "fastapi/security/utils.py:1-7 get_authorization_scheme_param (primary)",
+        "fastapi/security/http.py:87-92 HTTPBase.make_not_authenticated_error (supporting)",
+        "fastapi/security/oauth2.py:401-421 OAuth2.make_not_authenticated_error (supporting)",
+        "fastapi/security/http.py:29-66 HTTPAuthorizationCredentials (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/security/http.py:29-66",
+          "score": 0.8083,
+          "covers": [
+            "HTTPAuthorizationCredentials"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/security/oauth2.py:433-440",
+          "score": 0.8031,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/security/oauth2.py:547-551",
+          "score": 0.7975,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/security/oauth2.py:401-421",
+          "score": 0.7771,
+          "covers": [
+            "OAuth2.make_not_authenticated_error"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/security/http.py:256-298",
+          "score": 0.7679,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/security/http.py:224-254",
+          "score": 0.7602,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/security/oauth2.py:487-528",
+          "score": 0.7438,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/security/http.py:305-320",
+          "score": 0.7365,
+          "covers": [
+            "HTTPBearer.__call__"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/security/oauth2.py:442-486",
+          "score": 0.7362,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/security/oauth2.py:553-605",
+          "score": 0.7332,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "category": "advanced",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.2,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 1.0,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.6666666666666666,
+        "entity.recall@3": 0.4,
+        "entity.ndcg@3": 0.7653606369886217,
+        "file.hit@3": 1.0,
+        "file.precision@3": 1.0,
+        "file.recall@3": 1.0,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.4,
+        "entity.recall@5": 0.4,
+        "entity.ndcg@5": 0.6421755823489528,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.6,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 0.4,
+        "entity.ndcg@10": 0.6421755823489528,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.6,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/dependencies/utils.py:1020-1049 request_params_to_args (primary)",
+        "fastapi/dependencies/utils.py:1245-1318 request_body_to_args (primary)",
+        "fastapi/dependencies/utils.py:873-882 _validate_value_with_model_field (primary)",
+        "fastapi/dependencies/utils.py:894-922 _get_multidict_value (supporting)",
+        "fastapi/dependencies/utils.py:1188-1209 _extract_form_body (supporting)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/dependencies/utils.py:1245-1276",
+          "score": 0.8165,
+          "covers": [
+            "request_body_to_args"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/dependencies/utils.py:1020-1049",
+          "score": 0.8133,
+          "covers": [
+            "request_params_to_args"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/dependencies/utils.py:949-983",
+          "score": 0.7812,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/param_functions.py:1694-1728",
+          "score": 0.7586,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/openapi/utils.py:357-386",
+          "score": 0.7408,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/dependencies/utils.py:820-853",
+          "score": 0.7402,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/routing.py:805-828",
+          "score": 0.7342,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/dependencies/utils.py:1425-1449",
+          "score": 0.7271,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/param_functions.py:1030-1063",
+          "score": 0.7263,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/dependencies/utils.py:1522-1554",
+          "score": 0.7245,
+          "covers": [],
+          "file_relevant": true
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "category": "advanced",
+      "difficulty": "medium",
+      "metrics": {
+        "entity.mrr": 1.0,
+        "file.mrr": 1.0,
+        "entity.hit@1": 1.0,
+        "entity.precision@1": 1.0,
+        "entity.recall@1": 0.3333333333333333,
+        "entity.ndcg@1": 1.0,
+        "file.hit@1": 1.0,
+        "file.precision@1": 1.0,
+        "file.recall@1": 0.3333333333333333,
+        "entity.hit@3": 1.0,
+        "entity.precision@3": 0.3333333333333333,
+        "entity.recall@3": 0.3333333333333333,
+        "entity.ndcg@3": 0.46927872602275644,
+        "file.hit@3": 1.0,
+        "file.precision@3": 0.6666666666666666,
+        "file.recall@3": 0.6666666666666666,
+        "entity.hit@5": 1.0,
+        "entity.precision@5": 0.2,
+        "entity.recall@5": 0.3333333333333333,
+        "entity.ndcg@5": 0.46927872602275644,
+        "file.hit@5": 1.0,
+        "file.precision@5": 0.8,
+        "file.recall@5": 1.0,
+        "entity.hit@10": 1.0,
+        "entity.precision@10": 0.2,
+        "entity.recall@10": 0.6666666666666666,
+        "entity.ndcg@10": 0.6049306994552042,
+        "file.hit@10": 1.0,
+        "file.precision@10": 0.6,
+        "file.recall@10": 1.0
+      },
+      "expected": [
+        "fastapi/exceptions.py:17-44 HTTPException (primary)",
+        "fastapi/exceptions.py:45-83 HTTPException.__init__ (primary)",
+        "fastapi/exception_handlers.py:11-17 http_exception_handler (primary)"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "location": "fastapi/exceptions.py:17-43",
+          "score": 0.8582,
+          "covers": [
+            "HTTPException"
+          ],
+          "file_relevant": true
+        },
+        {
+          "rank": 2,
+          "location": "fastapi/applications.py:43-51",
+          "score": 0.8192,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 3,
+          "location": "fastapi/_body_limit.py:1-18",
+          "score": 0.8169,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 4,
+          "location": "fastapi/exceptions.py:86-126",
+          "score": 0.7964,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 5,
+          "location": "fastapi/exception_handlers.py:1-8",
+          "score": 0.7574,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 6,
+          "location": "fastapi/responses.py:1-13",
+          "score": 0.7529,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 7,
+          "location": "fastapi/__init__.py:1-25",
+          "score": 0.7515,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 8,
+          "location": "fastapi/routing.py:2517-2560",
+          "score": 0.7512,
+          "covers": [],
+          "file_relevant": false
+        },
+        {
+          "rank": 9,
+          "location": "fastapi/applications.py:5085-5130",
+          "score": 0.749,
+          "covers": [],
+          "file_relevant": true
+        },
+        {
+          "rank": 10,
+          "location": "fastapi/exceptions.py:45-83",
+          "score": 0.7414,
+          "covers": [
+            "HTTPException.__init__"
+          ],
+          "file_relevant": true
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.12.7",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "sentence-transformers": "6.3.0",
+    "qdrant-client": "1.20.1"
+  },
+  "observations": "Versus E1 (paired bootstrap 95% CI): MRR +0.180 [+0.064, +0.295], NDCG@5 +0.122 [+0.041, +0.207], entity precision@5 +0.065 [+0.008, +0.122], file MRR +0.121 and file recall@5 +0.071 are distinguishable from noise; entity recall@5 (+0.024) and @10 (-0.034) are not. Ceiling 1.0, recall@10 is 49% of it (ranking-limited). Fixes 6 of E1's 10 zero-recall questions (A03, A04, I11, I14, I17, I18) but I05 becomes zero; B03, B18, I01, I03 stay zero in E1, E2 and E3. 542 of 1047 chunks are parts of split oversized units; duplicated text is 19.5% of chunks."
+}

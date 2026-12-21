@@ -1,0 +1,13 @@
+{
+  "id": "E2",
+  "description": "Function-level AST chunking (1500-char limit) + semantic search",
+  "hypothesis": "Cutting along definitions gives every chunk a clear identity and removes the cross-function noise of fixed windows, so entity precision and MRR should rise versus E1 (fewer chunks straddling unrelated code), with entity recall at K=10 equal or somewhat higher. It should NOT fix questions whose evidence sits in oversized, boilerplate-heavy functions (they are still split into near-identical parts), nor identifier-heavy misses (those need keyword search). Predicted direction vs E1: precision up, MRR up, recall about equal; magnitude unknown.",
+  "dataset": "datasets/evaluation/questions.json",
+  "repo_url": "https://github.com/fastapi/fastapi",
+  "include_paths": ["fastapi"],
+  "chunking": {"strategy": "ast-function", "max_chars": 1500, "overlap_chars": 0},
+  "retrieval": {"method": "semantic", "top_k": 10},
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "ks": [1, 3, 5, 10],
+  "min_overlap_fraction": 0.5
+}
