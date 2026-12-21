@@ -2,7 +2,7 @@ from collections import Counter
 
 import pytest
 
-from codelens.chunking import AstChunker, Chunk
+from codelens.chunking import AstChunker, Chunk, create_chunker
 from codelens.ingestion import SourceFile
 from codelens.text import split_lines
 
@@ -215,6 +215,16 @@ class TestRobustness:
     def test_invalid_config(self, granularity: str, max_chars: int) -> None:
         with pytest.raises(ValueError):
             AstChunker(granularity, max_chars)  # type: ignore[arg-type]
+
+
+class TestFactory:
+    def test_creates_ast_chunkers(self) -> None:
+        assert create_chunker("ast-function", 1500).name == "ast-function"
+        assert create_chunker("ast-class", 1500).name == "ast-class"
+
+    def test_overlap_is_rejected_for_ast_strategies(self) -> None:
+        with pytest.raises(ValueError, match="overlap"):
+            create_chunker("ast-function", 1500, 200)
 
 
 def test_stats_report_entity_type_counts() -> None:

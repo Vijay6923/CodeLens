@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     file_chunk_max_chars: int = 8000
     fixed_chunk_max_chars: int = 1500
     fixed_chunk_overlap_chars: int = 200
+    ast_chunk_max_chars: int = 1500
 
     # Generation. The API key is read from GEMINI_API_KEY (env or .env) and never logged.
     gemini_api_key: SecretStr | None = Field(

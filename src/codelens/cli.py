@@ -39,7 +39,7 @@ from codelens.vectorstore import QdrantStore, collection_name_for
 
 logger = logging.getLogger(__name__)
 
-STRATEGIES = ("fixed", "file")
+STRATEGIES = ("fixed", "file", "ast-function", "ast-class")
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -113,16 +113,14 @@ def _load(args: argparse.Namespace, settings: Settings) -> tuple[RepoInfo, list[
 
 def _make_chunker(strategy: str, settings: Settings) -> Chunker:
     params = _chunker_params(strategy, settings)
-    return create_chunker(
-        "file" if strategy == "file" else "fixed",
-        params["max_chars"],
-        params.get("overlap_chars", 0),
-    )
+    return create_chunker(strategy, params["max_chars"], params.get("overlap_chars", 0))  # type: ignore[arg-type]
 
 
 def _chunker_params(strategy: str, settings: Settings) -> dict[str, int]:
     if strategy == "file":
         return {"max_chars": settings.file_chunk_max_chars}
+    if strategy.startswith("ast-"):
+        return {"max_chars": settings.ast_chunk_max_chars}
     return {
         "max_chars": settings.fixed_chunk_max_chars,
         "overlap_chars": settings.fixed_chunk_overlap_chars,
