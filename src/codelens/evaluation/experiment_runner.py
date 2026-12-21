@@ -19,10 +19,12 @@ from pydantic import BaseModel, model_validator
 
 from codelens.chunking import (
     ChunkStats,
+    EmbeddingText,
     Strategy,
     chunk_files,
     compute_chunk_stats,
     create_chunker,
+    embedding_text,
 )
 from codelens.config import Settings
 from codelens.embeddings import (
@@ -73,6 +75,7 @@ class ExperimentConfig(BaseModel):
     chunking: ChunkingConfig
     retrieval: RetrievalConfig = RetrievalConfig()
     embedding_model: str = "BAAI/bge-small-en-v1.5"
+    embedding_text: EmbeddingText = "raw"  # what is embedded; stored and cited text stays raw
     ks: list[int] = [1, 3, 5, 10]
     min_overlap_fraction: float = 0.5
 
@@ -206,7 +209,9 @@ def run_experiment(
                 "commit": repo.commit,
                 "experiment": config.id,
                 "chunking": config.chunking.model_dump(),
+                "embedding_text": config.embedding_text,
             },
+            embed_text=lambda chunk: embedding_text(chunk, config.embedding_text),
         )
         retriever = SemanticRetriever(embedder, store)
         retriever.retrieve("warm-up query", config.retrieval.top_k)  # exclude model warm-up cost
@@ -295,6 +300,12 @@ def run_experiment(
 # --- registry and comparison ----------------------------------------------------------------
 
 
+def _chunking_label(config: ExperimentConfig) -> str:
+    c = config.chunking
+    label = f"{c.strategy}:{c.max_chars}/{c.overlap_chars}"
+    return label if config.embedding_text == "raw" else f"{label}+{config.embedding_text}"
+
+
 def headline_k(ks: list[int]) -> int:
     return 5 if 5 in ks else max(ks)
 
@@ -305,7 +316,6 @@ def _fmt(value: float | None, digits: int = 3) -> str:
 
 def append_registry(registry: Path, result: ExperimentResult, result_file: Path) -> None:
     k = headline_k(result.config.ks)
-    chunking = result.config.chunking
     row = {
         "run_id": result.run_id,
         "experiment_id": result.experiment_id,
@@ -313,7 +323,7 @@ def append_registry(registry: Path, result: ExperimentResult, result_file: Path)
         "dataset_version": result.dataset_version,
         "dataset_sha256": result.dataset_sha256[:12],
         "repo_commit": result.repo_commit[:8],
-        "chunking": f"{chunking.strategy}:{chunking.max_chars}/{chunking.overlap_chars}",
+        "chunking": _chunking_label(result.config),
         "embedding_model": result.config.embedding_model,
         "retrieval": f"{result.config.retrieval.method}:top{result.config.retrieval.top_k}",
         "min_overlap_fraction": result.config.min_overlap_fraction,
@@ -345,10 +355,9 @@ def render_comparison(results: list[ExperimentResult], k: int) -> str:
         "|---|---|---|---|---|---|---|---|---|",
     ]
     for r in results:
-        c = r.config.chunking
         m = r.metrics
         lines.append(
-            f"| {r.run_id} | {c.strategy} {c.max_chars}/{c.overlap_chars} | {r.dataset_version} "
+            f"| {r.run_id} | {_chunking_label(r.config).replace(':', ' ')} | {r.dataset_version} "
             f"| {_fmt(m.get(f'entity.recall@{k}'))} | {_fmt(m.get(f'entity.precision@{k}'))} "
             f"| {_fmt(m.get('entity.mrr'))} | {_fmt(m.get(f'entity.ndcg@{k}'))} "
             f"| {_fmt(m.get(f'file.recall@{k}'))} | {r.latency_ms['p50']:.0f} |"
