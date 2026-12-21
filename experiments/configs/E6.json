@@ -1,0 +1,35 @@
+{
+  "id": "E6",
+  "description": "Hybrid (RRF) + cross-encoder reranking of the top 30 (bge-reranker-base)",
+  "hypothesis": "A cross-encoder reads query and chunk together, so versus E5b I expect entity MRR and NDCG@5 to rise. It can only reorder the 30 candidates, so recall@10 cannot exceed the pool's recall@30 and may change little; latency should grow substantially (tens of pairs scored per query). RRF is chosen as the base before seeing any E5 result because it has no calibration parameter. Identifier-specific questions were fixed before any BM25 result (a code-like token that occurs in 1 to 20 chunks): I04, I08, I09, I10, I16, A04, A05, A06, A07, A08, A10, A11 (12 of 50). Primary metrics for all Phase 4 comparisons: entity MRR, entity recall@10, entity NDCG@5; a difference counts only if its paired 95% bootstrap CI excludes 0. Chunking is fixed to E3's (ast-class, 1500, raw text) so only retrieval changes; parameters are pre-registered, not tuned.",
+  "dataset": "datasets/evaluation/questions.json",
+  "repo_url": "https://github.com/fastapi/fastapi",
+  "include_paths": [
+    "fastapi"
+  ],
+  "chunking": {
+    "strategy": "ast-class",
+    "max_chars": 1500,
+    "overlap_chars": 0
+  },
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_text": "raw",
+  "ks": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "min_overlap_fraction": 0.5,
+  "retrieval": {
+    "method": "hybrid",
+    "fusion": "rrf",
+    "rrf_k": 60,
+    "candidates": 50,
+    "top_k": 10,
+    "rerank": {
+      "model": "BAAI/bge-reranker-base",
+      "candidates": 30
+    }
+  }
+}
