@@ -1,6 +1,7 @@
 """Descriptive statistics for a set of chunks (spec 6.3: recorded for every strategy)."""
 
 import statistics
+from collections import Counter
 from collections.abc import Sequence
 
 import numpy as np
@@ -21,6 +22,7 @@ class ChunkStats(BaseModel):
     truncated: int  # chunks that had lines dropped to respect the limit
     est_tokens_mean: float  # estimated (chars/4), not a real tokenizer
     est_tokens_max: int
+    entity_types: dict[str, int] = {}  # chunk count per entity_type (AST chunkers)
 
 
 def compute_chunk_stats(chunks: Sequence[Chunk], size_limit: int) -> ChunkStats:
@@ -42,4 +44,5 @@ def compute_chunk_stats(chunks: Sequence[Chunk], size_limit: int) -> ChunkStats:
         truncated=sum(c.truncated for c in chunks),
         est_tokens_mean=round(statistics.fmean(tokens), 1),
         est_tokens_max=max(tokens),
+        entity_types=dict(Counter(c.entity_type for c in chunks if c.entity_type)),
     )

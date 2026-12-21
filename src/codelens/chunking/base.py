@@ -22,6 +22,15 @@ class Chunk(BaseModel):
     end_line: int
     text: str
     truncated: bool = False  # True if lines were dropped to respect a size limit
+    # Structure metadata, filled by the AST chunkers (None for file/fixed chunks).
+    entity_type: str | None = (
+        None  # module, class, class_header, class_body, class_part, function, method, unparsed
+    )
+    entity_name: str | None = None  # qualified name, e.g. "APIRouter.add_api_route"
+    parent: str | None = None  # qualified name of the enclosing class or function
+    signature: str | None = None  # compact signature of the entity (capped)
+    part: int | None = None  # 1-based piece number when an oversized unit was split
+    part_count: int | None = None
 
 
 class ScoredChunk(BaseModel):
